@@ -28,19 +28,19 @@ flowchart LR
     SYS["Système (Power Automate)"]
 
     subgraph APP["Application de gestion des achats"]
-        UC1(["Créer une demande d'achat"])
-        UC2(["Modifier ou supprimer un brouillon"])
+        UC1(["Créer une demande<br/>d'achat"])
+        UC2(["Modifier ou supprimer<br/>un brouillon"])
         UC3(["Soumettre une demande"])
-        UC4(["Consulter mes demandes"])
-        UC5(["Consulter les demandes en attente"])
-        UC6(["Approuver une demande"])
-        UC7(["Refuser une demande avec motif"])
-        UC8(["Consulter les demandes approuvées"])
-        UC9(["Créer une commande d'achat"])
-        UC10(["Enregistrer la réception"])
-        UC11(["Consulter le tableau de bord"])
-        UC12(["Notifier le responsable et le demandeur"])
-        UC13(["Relancer les demandes en attente"])
+        UC4(["Consulter mes<br/>demandes"])
+        UC5(["Consulter les demandes<br/>en attente"])
+        UC6(["Approuver une<br/>demande"])
+        UC7(["Refuser une demande<br/>avec motif"])
+        UC8(["Consulter les demandes<br/>approuvées"])
+        UC9(["Créer une commande<br/>d'achat"])
+        UC10(["Enregistrer la<br/>réception"])
+        UC11(["Consulter le tableau<br/>de bord"])
+        UC12(["Notifier le responsable<br/>et le demandeur"])
+        UC13(["Relancer les demandes<br/>en attente"])
     end
 
     EMP --- UC1
@@ -90,30 +90,30 @@ Chaque bloc représente un acteur. Le flux va de la création de la demande à l
 ```mermaid
 flowchart TD
     subgraph EMP["Employé"]
-        A(["Début"]) --> B["Créer la demande<br/>(statut Brouillon)"]
-        B --> C["Ajouter les lignes d'articles"]
+        A(["Début"]) --> B["Créer la demande<br/>Statut : Brouillon"]
+        B --> C["Ajouter les lignes<br/>d'articles"]
         C --> D["Soumettre la demande"]
     end
 
     subgraph SYS["Système (Power Automate)"]
-        E["Statut devient En attente"]
-        F["Notifier le responsable"]
-        R["Relance quotidienne si<br/>en attente depuis plus de 3 jours"]
-        N1["Notifier l'employé :<br/>demande approuvée"]
-        N2["Notifier l'employé :<br/>demande refusée avec motif"]
+        E["Statut :<br/>En attente"]
+        F["Notifier le<br/>responsable"]
+        R["Relance quotidienne<br/>si attente supérieure<br/>à 3 jours"]
+        N1["Notifier l'employé<br/>Demande approuvée"]
+        N2["Notifier l'employé<br/>Demande refusée<br/>avec motif"]
     end
 
     subgraph RESP["Responsable"]
         G{"Décision ?"}
         H["Approuver"]
-        I["Refuser et saisir le motif"]
+        I["Refuser et saisir<br/>le motif"]
     end
 
     subgraph ACH["Acheteur"]
-        K["Créer la commande d'achat<br/>et choisir le fournisseur"]
-        L["Statut devient Commandée"]
-        M["Enregistrer la réception"]
-        O["Statut devient Reçue"]
+        K["Créer la commande d'achat<br/>Choisir le fournisseur"]
+        L["Statut :<br/>Commandée"]
+        M["Enregistrer<br/>la réception"]
+        O["Statut :<br/>Reçue"]
     end
 
     D --> E --> F --> G

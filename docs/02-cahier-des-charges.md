@@ -84,7 +84,7 @@ Toutes les tables sont créées dans **Dataverse**, au sein d'une même solution
 |---|---|---|
 | Désignation | Texte | Colonne principale |
 | Code | Texte | Exemple : ART-001 |
-| Prix unitaire estimé | Devise (DT) | |
+| Prix unitaire estimé | Nombre décimal (DT) | |
 | Unité | Choix | Pièce, kg, litre, mètre |
 
 ### Demande d'achat
@@ -95,7 +95,7 @@ Toutes les tables sont créées dans **Dataverse**, au sein d'une même solution
 | Département | Choix | Production, Maintenance, Administration, Commercial |
 | Date de demande | Date | |
 | Statut | Choix | Brouillon, En attente, Approuvée, Refusée, Commandée, Reçue |
-| Montant total | Devise (DT) | Somme des lignes (RG5) |
+| Montant total | Nombre décimal (DT) | Somme des lignes (RG5) |
 | Date de soumission | Date et heure | Sert au calcul du délai de relance (RG6) |
 | Motif de décision | Texte | Obligatoire en cas de refus (RG3) |
 | Date de décision | Date et heure | |
@@ -106,8 +106,8 @@ Toutes les tables sont créées dans **Dataverse**, au sein d'une même solution
 | Demande | Relation (plusieurs-à-un) | Vers Demande d'achat |
 | Article | Relation (plusieurs-à-un) | Vers Article |
 | Quantité | Nombre entier | |
-| Prix unitaire | Devise (DT) | Repris de l'article, modifiable |
-| Montant de ligne | Devise (DT), calculé | Quantité × prix unitaire |
+| Prix unitaire | Nombre décimal (DT) | Repris de l'article, modifiable |
+| Montant de ligne | Nombre décimal (DT), formule | Quantité × prix unitaire |
 
 ### Commande d'achat
 | Colonne | Type | Remarque |

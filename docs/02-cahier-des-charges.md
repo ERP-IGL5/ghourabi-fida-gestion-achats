@@ -127,6 +127,14 @@ Toutes les tables sont créées dans **Dataverse**, au sein d'une même solution
 
 Cette table sert de **paramétrage** : le délai de relance se modifie sans toucher aux flux.
 
+### Utilisateur applicatif
+| Colonne | Type | Remarque |
+|---|---|---|
+| Nom | Texte | Colonne principale |
+| E-mail | Texte, format e-mail | Adresse de la personne, obligatoire |
+| Rôle | Choix | Employé, Responsable, Acheteur, Administrateur. Obligatoire |
+
+Cette table associe l'adresse e-mail d'une personne à son rôle métier. L'application Power Apps la consulte à l'ouverture pour déterminer le rôle de l'utilisateur connecté et n'afficher que les écrans et les boutons qui lui sont autorisés. Une personne absente de la table n'a aucun accès. Le profil Administrateur est un profil technique réservé au développeur : il permet de simuler les trois rôles métier pendant la démonstration, puisqu'un seul compte de développement est disponible.
 ## 6. Architecture technique
 
 ```
@@ -168,7 +176,7 @@ Mon enseignant m'a indiqué que l'usage de NAV n'était pas nécessaire et que j
 | Configuration | Table Configuration (délai de relance) |
 | Journaux | Dates de soumission, de décision et de réception sur chaque enregistrement |
 | Au moins 3 objets personnalisés (Table, Page, Codeunit, Report) | Tables personnalisées, formulaires et vues, règles métier, rapport Power BI |
-| Rôles et permissions | Rôles de sécurité Dataverse : Employé, Responsable, Acheteur |
+| Rôles et permissions | Rôles de sécurité Dataverse (Employé, Responsable, Acheteur) et table Utilisateur applicatif pour le rôle dans l'application |
 | Web Services OData | API web Dataverse (OData), testée dans le navigateur |
 | Un état (Report) utile au métier | Rapport Power BI |
 

@@ -6,7 +6,10 @@ Ce dossier remplace les objets Dynamics NAV prévus par le sujet. La couche ERP 
 
 | Fichier | Description |
 |---|---|
-| `GestionAchats_1_0_0_0.zip` | Export (non géré) de la solution Dataverse « Gestion des achats » : tables, colonnes, relations, listes de choix |
+| `GestionAchats_1_0_0_0.zip` | Version 1.0.0.0 de la solution Dataverse « Gestion des achats » (export non géré) : les six premières tables, leurs colonnes, relations et listes de choix |
+| `GestionAchats_1_0_1_0.zip` | Version 1.0.1.0 (export non géré) : ajoute la table Utilisateur applicatif, les règles métier, les validations de colonnes et les trois rôles de sécurité |
+
+La version la plus récente est `GestionAchats_1_0_1_0.zip`. L'ancienne est conservée pour montrer l'évolution de la solution.
 
 ## Contenu de la solution
 
@@ -15,11 +18,20 @@ Ce dossier remplace les objets Dynamics NAV prévus par le sujet. La couche ERP 
 | Fournisseur | Fournisseurs auprès desquels l'entreprise commande |
 | Article | Catalogue des articles avec prix unitaire estimé |
 | Demande d'achat | En-tête d'une demande, numérotation automatique DA-0001 |
-| Ligne de demande | Articles et quantités d'une demande |
+| Ligne de demande | Articles et quantités d'une demande, avec montant de ligne calculé par formule |
 | Commande d'achat | Commande passée à partir d'une demande approuvée, numérotation automatique CA-0001 |
 | Configuration | Paramètres (délai de relance, adresses de test) |
+| Utilisateur applicatif | Associe l'adresse e-mail d'une personne à son rôle métier (Employé, Responsable, Acheteur, Administrateur), lu par l'application pour afficher les bons écrans |
 
-Le détail des colonnes et des relations figure dans la [modélisation](../docs/03-modelisation.md). Les données de test sont décrites dans le [jeu de données](../docs/04-jeu-de-donnees-test.md).
+Le détail des colonnes et des relations figure dans la [modélisation](../docs/03-modelisation.md). Les données de test sont décrites dans le [jeu de données](../docs/04-jeu-de-donnees-test.md). Les rôles de sécurité, les règles métier et les validations sont décrits dans le document [sécurité et règles métier](../docs/05-securite-et-regles-metier.md).
+
+## Autres éléments de la solution
+
+| Élément | Description |
+|---|---|
+| Règles métier | Motif obligatoire en cas de refus, demande vide interdite à la soumission |
+| Validations de colonnes | Quantité minimale 1, prix et montants minimaux 0 |
+| Rôles de sécurité | Achats - Employé, Achats - Responsable, Achats - Acheteur |
 
 ## Correspondance avec les objets NAV du sujet
 
@@ -30,13 +42,18 @@ Le détail des colonnes et des relations figure dans la [modélisation](../docs/
 | Codeunit | Règles métier et flux Power Automate |
 | Report | Rapport Power BI |
 | Séries de numéros | Colonnes à numérotation automatique |
+| Permissions | Rôles de sécurité Dataverse |
 | Web Service OData | API web Dataverse |
 
 ## Importer la solution
 
 1. Ouvrir <https://make.powerapps.com> et choisir l'environnement cible.
 2. Menu **Solutions**, puis **Importer la solution**.
-3. Sélectionner `GestionAchats_1_0_0_0.zip`, puis suivre l'assistant.
+3. Sélectionner `GestionAchats_1_0_1_0.zip`, puis suivre l'assistant.
 4. Publier toutes les personnalisations.
+5. Ajouter dans la table **Utilisateur applicatif** une ligne avec l'adresse e-mail de la personne qui utilisera l'application et son rôle.
 
-Remarque : la valeur de départ des colonnes à numérotation automatique n'est pas incluse dans l'export. Après un import, les numéros recommencent selon la configuration de l'environnement cible.
+Remarques :
+- La valeur de départ des colonnes à numérotation automatique n'est pas incluse dans l'export. Après un import, les numéros recommencent selon la configuration de l'environnement cible.
+- Les rôles de sécurité doivent ensuite être attribués aux utilisateurs de l'environnement cible.
+- Les données de test ne sont pas dans l'export : elles se saisissent à partir du document de jeu de données.

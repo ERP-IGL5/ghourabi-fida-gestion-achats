@@ -1,0 +1,894 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  scrListe:
+    Properties:
+      Fill: =RGBA(242, 246, 248, 1)
+      OnVisible: |-
+        =Set(varPage, "list"); Set(varFiltreStatut, "Tous"); Set(varPageDemandes, 1);
+        Refresh('Demande d''achat'); ClearCollect(colDemandesTous, 'Demande d''achat');
+        ClearCollect(colDemandesEmploye, Filter('Demande d''achat', ga_demandeur = User().Email))
+    Children:
+      - sideBase_8:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(14, 33, 48, 1)
+            Height: =Parent.Height
+            Width: =232
+      - sideLogoMark_8:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(226, 184, 107, 1)
+            Height: =40
+            Width: =5
+            X: =20
+            Y: =24
+      - brand_8:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =38
+            Size: =25
+            Text: ="ATLAS"
+            Width: =175
+            X: =35
+            Y: =20
+      - brandSub_8:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(157, 187, 193, 1)
+            Height: =22
+            Size: =9
+            Text: ="PROCUREMENT HUB"
+            Width: =175
+            X: =35
+            Y: =58
+      - navCaption_8:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(136, 168, 179, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =24
+            Size: =9
+            Text: ="ESPACE DE TRAVAIL"
+            Width: =195
+            X: =20
+            Y: =115
+      - navHome_6:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(14, 33, 48, 1)
+            Height: =44
+            OnSelect: =Navigate(scrAccueil, ScreenTransition.Fade)
+            Size: =11
+            Text: ="◈ Tableau de bord"
+            Width: =204
+            X: =14
+            Y: =151
+      - navEmployeListe_1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(16, 125, 113, 1)
+            Height: =44
+            OnSelect: =Navigate(scrListe, ScreenTransition.Fade)
+            Size: =11
+            Text: ="▤ Mes demandes"
+            Visible: =varRole = "Employé"
+            Width: =204
+            X: =14
+            Y: =207
+      - navEmployeNew_1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(14, 33, 48, 1)
+            Height: =44
+            OnSelect: =Set(varDemandeCourante, Blank()); Navigate(scrDemande, ScreenTransition.Fade)
+            Size: =11
+            Text: ="＋ Nouvelle demande"
+            Visible: =varRole = "Employé"
+            Width: =204
+            X: =14
+            Y: =263
+      - navResponsableListe_1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(16, 125, 113, 1)
+            Height: =44
+            OnSelect: =Navigate(scrListe, ScreenTransition.Fade)
+            Size: =11
+            Text: ="▤ Toutes les demandes"
+            Visible: =varRole = "Responsable"
+            Width: =204
+            X: =14
+            Y: =207
+      - navAcheteurListe_1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(16, 125, 113, 1)
+            Height: =44
+            OnSelect: =Navigate(scrListe, ScreenTransition.Fade)
+            Size: =11
+            Text: ="▤ Demandes approuvées"
+            Visible: =varRole = "Acheteur"
+            Width: =204
+            X: =14
+            Y: =207
+      - sidebarDivider_2:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(57, 80, 94, 1)
+            Height: =1
+            Width: =194
+            X: =18
+            Y: =Parent.Height - 108
+      - profileAvatar_2:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(16, 125, 113, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =38
+            Size: =18
+            Text: =Upper(Left(User().FullName, 1))
+            Width: =36
+            X: =20
+            Y: =Parent.Height - 92
+      - profileName_8:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =25
+            Size: =10
+            Text: =User().FullName
+            Width: =155
+            X: =65
+            Y: =Parent.Height - 95
+      - profileRole_8:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(155, 189, 198, 1)
+            Height: =22
+            Size: =10
+            Text: =varRole
+            X: =65
+            Y: =Parent.Height - 71
+      - header_8:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =90
+            Width: =Parent.Width - 232
+            X: =232
+      - breadcrumb_2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            Height: =23
+            Size: =9
+            Text: ="ATLAS MOBILIER  /  PORTEFEUILLE DES DEMANDES"
+            Width: =Parent.Width - 620
+            X: =260
+            Y: =10
+      - headerTitle_8:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Size: =22
+            Text: ="Demandes d’achat"
+            Width: =Parent.Width - 630
+            X: =260
+            Y: =36
+      - adminCard_8:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(236, 248, 245, 1)
+            Height: =77
+            Visible: =varEstAdmin
+            Width: =305
+            X: =Parent.Width - 328
+            Y: =5
+      - adminCaption_2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(16, 125, 113, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            Size: =9
+            Text: ="MODE DÉMONSTRATION / RÔLE"
+            Visible: =varEstAdmin
+            Width: =275
+            X: =Parent.Width - 315
+            Y: =7
+      - ddRoleSimulation_8:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            ChevronBackground: =RGBA(16, 125, 113, 1)
+            Default: =varRole
+            Height: =37
+            Items: =["Employé", "Responsable", "Acheteur"]
+            Items.Value: =Value
+            OnChange: =Set(varRole, Self.Selected.Value)
+            Visible: =varEstAdmin
+            Width: =278
+            X: =Parent.Width - 315
+            Y: =35
+      - roleBadge_8:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(16, 125, 113, 1)
+            Fill: =RGBA(236, 248, 245, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =38
+            Size: =11
+            Text: ="RÔLE ACTIF  ·  " & varRole
+            Visible: =!varEstAdmin
+            Width: =278
+            X: =Parent.Width - 315
+            Y: =25
+      - hero_4:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(14, 33, 48, 1)
+            Height: =113
+            Width: =Parent.Width - 290
+            X: =258
+            Y: =108
+      - heroAccent_4:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(226, 184, 107, 1)
+            Height: =113
+            Width: =5
+            X: =258
+            Y: =108
+      - heroTag_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(165, 211, 209, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =23
+            Size: =9
+            Text: ="ESPACE ACHATS  /  DOSSIERS"
+            Width: =440
+            X: =280
+            Y: =118
+      - heroTitle_4:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =38
+            Size: =20
+            Text: ="Gérez vos demandes avec clarté."
+            Width: =Parent.Width - 630
+            X: =280
+            Y: =145
+      - heroSub_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(210, 231, 231, 1)
+            Height: =24
+            Size: =10
+            Text: ="Recherche rapide, suivi des statuts et consultation détaillée."
+            Width: =Parent.Width - 630
+            X: =280
+            Y: =184
+      - newRequest_1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(16, 125, 113, 1)
+            Height: =42
+            OnSelect: =Set(varDemandeCourante, Blank()); Navigate(scrDemande, ScreenTransition.Fade)
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Size: =12
+            Text: ="＋ Créer une demande"
+            Visible: =varRole = "Employé"
+            Width: =230
+            X: =Parent.Width - 286
+            Y: =143
+      - kpi0_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =76
+            Width: =(Parent.Width - 338) / 3
+            X: =258 + 0 * ((Parent.Width - 338) / 3 + 16)
+            Y: =234
+      - kpiAccent0_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(16, 125, 113, 1)
+            Height: =76
+            Width: =4
+            X: =258 + 0 * ((Parent.Width - 338) / 3 + 16)
+            Y: =234
+      - kpiTitle0_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =21
+            Size: =9
+            Text: ="DEMANDES"
+            Width: =(Parent.Width - 338) / 3 - 30
+            X: =258 + 0 * ((Parent.Width - 338) / 3 + 16) + 14
+            Y: =244
+      - kpiValue0_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =35
+            Size: =19
+            Text: =CountRows(colDemandesTous)
+            Width: =(Parent.Width - 338) / 3 - 30
+            X: =258 + 0 * ((Parent.Width - 338) / 3 + 16) + 14
+            Y: =266
+      - kpi1_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =76
+            Width: =(Parent.Width - 338) / 3
+            X: =258 + 1 * ((Parent.Width - 338) / 3 + 16)
+            Y: =234
+      - kpiAccent1_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(217, 119, 6, 1)
+            Height: =76
+            Width: =4
+            X: =258 + 1 * ((Parent.Width - 338) / 3 + 16)
+            Y: =234
+      - kpiTitle1_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =21
+            Size: =9
+            Text: ="EN ATTENTE"
+            Width: =(Parent.Width - 338) / 3 - 30
+            X: =258 + 1 * ((Parent.Width - 338) / 3 + 16) + 14
+            Y: =244
+      - kpiValue1_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =35
+            Size: =19
+            Text: =CountRows(Filter(colDemandesTous, Text(ga_statut) = "En attente"))
+            Width: =(Parent.Width - 338) / 3 - 30
+            X: =258 + 1 * ((Parent.Width - 338) / 3 + 16) + 14
+            Y: =266
+      - kpi2_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =76
+            Width: =(Parent.Width - 338) / 3
+            X: =258 + 2 * ((Parent.Width - 338) / 3 + 16)
+            Y: =234
+      - kpiAccent2_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(37, 99, 235, 1)
+            Height: =76
+            Width: =4
+            X: =258 + 2 * ((Parent.Width - 338) / 3 + 16)
+            Y: =234
+      - kpiTitle2_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =21
+            Size: =9
+            Text: ="APPROUVÉES"
+            Width: =(Parent.Width - 338) / 3 - 30
+            X: =258 + 2 * ((Parent.Width - 338) / 3 + 16) + 14
+            Y: =244
+      - kpiValue2_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =35
+            Size: =19
+            Text: =CountRows(Filter(colDemandesTous, Text(ga_statut) = "Approuvée"))
+            Width: =(Parent.Width - 338) / 3 - 30
+            X: =258 + 2 * ((Parent.Width - 338) / 3 + 16) + 14
+            Y: =266
+      - filterCard_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =75
+            Width: =Parent.Width - 290
+            X: =258
+            Y: =325
+      - searchCaption_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =21
+            Size: =9
+            Text: ="RECHERCHER UN DOSSIER"
+            Width: =300
+            X: =277
+            Y: =331
+      - txtRecherche_1:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Default: =""
+            Height: =36
+            HintText: ="Numéro de demande, par exemple DA-0007"
+            OnChange: =Set(varPageDemandes, 1)
+            Width: =(Parent.Width - 350) * 0.59
+            X: =277
+            Y: =355
+      - filterCaption_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =21
+            Size: =9
+            Text: ="STATUT"
+            Width: =200
+            X: =294 + (Parent.Width - 350) * 0.59
+            Y: =331
+      - ddStatut_1:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            ChevronBackground: =RGBA(16, 125, 113, 1)
+            Default: =varFiltreStatut
+            Height: =36
+            Items: =["Tous", "Brouillon", "En attente", "Approuvée", "Refusée", "Commandée", "Reçue"]
+            Items.Value: =Value
+            OnChange: =Set(varFiltreStatut, Self.Selected.Value); Set(varPageDemandes, 1)
+            Width: =(Parent.Width - 350) * 0.41 - 18
+            X: =294 + (Parent.Width - 350) * 0.59
+            Y: =355
+      - listPanel_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =Parent.Height - 435
+            Width: =Parent.Width - 290
+            X: =258
+            Y: =413
+      - listAccent_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(16, 125, 113, 1)
+            Height: =4
+            Width: =Parent.Width - 290
+            X: =258
+            Y: =413
+      - listTitle_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =33
+            Size: =18
+            Text: ="Vos dossiers"
+            Width: =380
+            X: =278
+            Y: =425
+      - results_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            Height: =25
+            Size: =10
+            Text: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) & " demandes  ·  Cliquez sur un dossier pour ouvrir sa fiche"
+            Width: =Parent.Width - 350
+            X: =278
+            Y: =460
+      - cardBg0_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(247, 250, 251, 1)
+            Height: =48
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 1
+            Width: =Parent.Width - 355
+            X: =277
+            Y: =495 + 0 * 52
+      - cardStripe0_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(148, 163, 184, 1)
+            Height: =48
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 1
+            Width: =4
+            X: =277
+            Y: =495 + 0 * 52
+      - cardNum0_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =23
+            Size: =12
+            Text: =Last(FirstN(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))), (varPageDemandes - 1) * 4 + 1)).ga_numero
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 1
+            Width: =Parent.Width * 0.24
+            X: =293
+            Y: =495 + 0 * 52 + 4
+      - cardDept0_2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            Height: =23
+            Size: =9
+            Text: =Text(Last(FirstN(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))), (varPageDemandes - 1) * 4 + 1)).ga_departement)
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 1
+            Width: =Parent.Width * 0.24
+            X: =293
+            Y: =495 + 0 * 52 + 26
+      - cardStatus0_2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(16, 125, 113, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =23
+            Size: =10
+            Text: =Text(Last(FirstN(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))), (varPageDemandes - 1) * 4 + 1)).ga_statut)
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 1
+            Width: =Parent.Width * 0.16
+            X: =Parent.Width * 0.53
+            Y: =495 + 0 * 52 + 10
+      - cardAmount0_2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =23
+            Size: =12
+            Text: =Text(Last(FirstN(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))), (varPageDemandes - 1) * 4 + 1)).ga_montanttotal, "0.00") & " DT"
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 1
+            Width: =Parent.Width * 0.17
+            X: =Parent.Width * 0.73
+            Y: =495 + 0 * 52 + 9
+      - cardOpen0_2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Fill: =RGBA(255, 255, 255, 0)
+            Height: =48
+            HoverFill: =RGBA(16, 125, 113, 0.08)
+            OnSelect: =Set(varDemandeCourante, Last(FirstN(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))), (varPageDemandes - 1) * 4 + 1))); Navigate(scrDetailDemande, ScreenTransition.Fade)
+            Text: =""
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 1
+            Width: =Parent.Width - 355
+            X: =277
+            Y: =495 + 0 * 52
+      - cardBg1_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(247, 250, 251, 1)
+            Height: =48
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 2
+            Width: =Parent.Width - 355
+            X: =277
+            Y: =495 + 1 * 52
+      - cardStripe1_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(148, 163, 184, 1)
+            Height: =48
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 2
+            Width: =4
+            X: =277
+            Y: =495 + 1 * 52
+      - cardNum1_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =23
+            Size: =12
+            Text: =Last(FirstN(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))), (varPageDemandes - 1) * 4 + 2)).ga_numero
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 2
+            Width: =Parent.Width * 0.24
+            X: =293
+            Y: =495 + 1 * 52 + 4
+      - cardDept1_2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            Height: =23
+            Size: =9
+            Text: =Text(Last(FirstN(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))), (varPageDemandes - 1) * 4 + 2)).ga_departement)
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 2
+            Width: =Parent.Width * 0.24
+            X: =293
+            Y: =495 + 1 * 52 + 26
+      - cardStatus1_2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(16, 125, 113, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =23
+            Size: =10
+            Text: =Text(Last(FirstN(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))), (varPageDemandes - 1) * 4 + 2)).ga_statut)
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 2
+            Width: =Parent.Width * 0.16
+            X: =Parent.Width * 0.53
+            Y: =495 + 1 * 52 + 10
+      - cardAmount1_2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =23
+            Size: =12
+            Text: =Text(Last(FirstN(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))), (varPageDemandes - 1) * 4 + 2)).ga_montanttotal, "0.00") & " DT"
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 2
+            Width: =Parent.Width * 0.17
+            X: =Parent.Width * 0.73
+            Y: =495 + 1 * 52 + 9
+      - cardOpen1_2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Fill: =RGBA(255, 255, 255, 0)
+            Height: =48
+            HoverFill: =RGBA(16, 125, 113, 0.08)
+            OnSelect: =Set(varDemandeCourante, Last(FirstN(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))), (varPageDemandes - 1) * 4 + 2))); Navigate(scrDetailDemande, ScreenTransition.Fade)
+            Text: =""
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 2
+            Width: =Parent.Width - 355
+            X: =277
+            Y: =495 + 1 * 52
+      - cardBg2_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(247, 250, 251, 1)
+            Height: =48
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 3
+            Width: =Parent.Width - 355
+            X: =277
+            Y: =495 + 2 * 52
+      - cardStripe2_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(148, 163, 184, 1)
+            Height: =48
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 3
+            Width: =4
+            X: =277
+            Y: =495 + 2 * 52
+      - cardNum2_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =23
+            Size: =12
+            Text: =Last(FirstN(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))), (varPageDemandes - 1) * 4 + 3)).ga_numero
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 3
+            Width: =Parent.Width * 0.24
+            X: =293
+            Y: =495 + 2 * 52 + 4
+      - cardDept2_2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            Height: =23
+            Size: =9
+            Text: =Text(Last(FirstN(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))), (varPageDemandes - 1) * 4 + 3)).ga_departement)
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 3
+            Width: =Parent.Width * 0.24
+            X: =293
+            Y: =495 + 2 * 52 + 26
+      - cardStatus2_2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(16, 125, 113, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =23
+            Size: =10
+            Text: =Text(Last(FirstN(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))), (varPageDemandes - 1) * 4 + 3)).ga_statut)
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 3
+            Width: =Parent.Width * 0.16
+            X: =Parent.Width * 0.53
+            Y: =495 + 2 * 52 + 10
+      - cardAmount2_2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =23
+            Size: =12
+            Text: =Text(Last(FirstN(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))), (varPageDemandes - 1) * 4 + 3)).ga_montanttotal, "0.00") & " DT"
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 3
+            Width: =Parent.Width * 0.17
+            X: =Parent.Width * 0.73
+            Y: =495 + 2 * 52 + 9
+      - cardOpen2_2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Fill: =RGBA(255, 255, 255, 0)
+            Height: =48
+            HoverFill: =RGBA(16, 125, 113, 0.08)
+            OnSelect: =Set(varDemandeCourante, Last(FirstN(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))), (varPageDemandes - 1) * 4 + 3))); Navigate(scrDetailDemande, ScreenTransition.Fade)
+            Text: =""
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 3
+            Width: =Parent.Width - 355
+            X: =277
+            Y: =495 + 2 * 52
+      - cardBg3_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(247, 250, 251, 1)
+            Height: =48
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 4
+            Width: =Parent.Width - 355
+            X: =277
+            Y: =495 + 3 * 52
+      - cardStripe3_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(148, 163, 184, 1)
+            Height: =48
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 4
+            Width: =4
+            X: =277
+            Y: =495 + 3 * 52
+      - cardNum3_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =23
+            Size: =12
+            Text: =Last(FirstN(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))), (varPageDemandes - 1) * 4 + 4)).ga_numero
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 4
+            Width: =Parent.Width * 0.24
+            X: =293
+            Y: =495 + 3 * 52 + 4
+      - cardDept3_2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            Height: =23
+            Size: =9
+            Text: =Text(Last(FirstN(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))), (varPageDemandes - 1) * 4 + 4)).ga_departement)
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 4
+            Width: =Parent.Width * 0.24
+            X: =293
+            Y: =495 + 3 * 52 + 26
+      - cardStatus3_2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(16, 125, 113, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =23
+            Size: =10
+            Text: =Text(Last(FirstN(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))), (varPageDemandes - 1) * 4 + 4)).ga_statut)
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 4
+            Width: =Parent.Width * 0.16
+            X: =Parent.Width * 0.53
+            Y: =495 + 3 * 52 + 10
+      - cardAmount3_2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =23
+            Size: =12
+            Text: =Text(Last(FirstN(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))), (varPageDemandes - 1) * 4 + 4)).ga_montanttotal, "0.00") & " DT"
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 4
+            Width: =Parent.Width * 0.17
+            X: =Parent.Width * 0.73
+            Y: =495 + 3 * 52 + 9
+      - cardOpen3_2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderThickness: =0
+            Fill: =RGBA(255, 255, 255, 0)
+            Height: =48
+            HoverFill: =RGBA(16, 125, 113, 0.08)
+            OnSelect: =Set(varDemandeCourante, Last(FirstN(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))), (varPageDemandes - 1) * 4 + 4))); Navigate(scrDetailDemande, ScreenTransition.Fade)
+            Text: =""
+            Visible: =CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) >= (varPageDemandes - 1) * 4 + 4
+            Width: =Parent.Width - 355
+            X: =277
+            Y: =495 + 3 * 52
+      - noResults_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            Height: =50
+            Size: =12
+            Text: ="Aucun dossier ne correspond aux filtres."
+            Visible: =IsEmpty(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text))))
+            Width: =Parent.Width - 370
+            X: =282
+            Y: =516
+      - prevPage_2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(16, 125, 113, 1)
+            DisplayMode: =If(varPageDemandes <= 1, DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =RGBA(236, 248, 245, 1)
+            Height: =31
+            OnSelect: =Set(varPageDemandes, Max(1, varPageDemandes - 1))
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Text: ="‹ Précédent"
+            Width: =116
+            X: =278
+            Y: =Parent.Height - 62
+      - pageCount_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            Height: =29
+            Size: =10
+            Text: ="Page " & varPageDemandes & " / " & Max(1, RoundUp(CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))) / 4, 0))
+            Width: =130
+            X: =Parent.Width / 2 - 65
+            Y: =Parent.Height - 61
+      - nextPage_2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(16, 125, 113, 1)
+            DisplayMode: =If(varPageDemandes * 4 >= CountRows(Filter(colDemandesTous, (varRole = "Employé" && Lower(ga_demandeur) = Lower(User().Email)) || varRole = "Responsable" || (varRole = "Acheteur" && Text(ga_statut) in ["Approuvée", "Commandée", "Reçue"]), varFiltreStatut = "Tous" || Text(ga_statut) = varFiltreStatut, IsBlank(Trim(txtRecherche_1.Text)) || StartsWith(ga_numero, Trim(txtRecherche_1.Text)))), DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =RGBA(236, 248, 245, 1)
+            Height: =31
+            OnSelect: =Set(varPageDemandes, varPageDemandes + 1)
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Text: ="Suivant ›"
+            Width: =116
+            X: =Parent.Width - 180
+            Y: =Parent.Height - 62
+      - gate_3:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(247, 248, 245, 1)
+            Height: =Parent.Height
+            Visible: =varRole = "Aucun"
+            Width: =Parent.Width
+      - gateText_3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =60
+            Size: =20
+            Text: ="Accès non autorisé"
+            Visible: =varRole = "Aucun"
+            Width: =500
+            X: =Parent.Width / 2 - 250
+            Y: =Parent.Height / 2 - 30

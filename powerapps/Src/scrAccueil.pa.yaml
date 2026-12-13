@@ -1,0 +1,696 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  scrAccueil:
+    Properties:
+      Fill: =RGBA(242, 246, 248, 1)
+      OnVisible: =Set(varPage, "home")
+    Children:
+      - sideBase_11:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(14, 33, 48, 1)
+            Height: =Parent.Height
+            Width: =232
+      - sideLogoMark_9:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(226, 184, 107, 1)
+            Height: =40
+            Width: =5
+            X: =20
+            Y: =24
+      - brand_11:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =38
+            Size: =25
+            Text: ="ATLAS"
+            Width: =175
+            X: =35
+            Y: =20
+      - brandSub_11:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(157, 187, 193, 1)
+            Height: =22
+            Size: =9
+            Text: ="PROCUREMENT HUB"
+            Width: =175
+            X: =35
+            Y: =58
+      - navCaption_11:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(136, 168, 179, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =24
+            Size: =9
+            Text: ="ESPACE DE TRAVAIL"
+            Width: =195
+            X: =20
+            Y: =115
+      - navHome_10:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(16, 125, 113, 1)
+            Height: =44
+            OnSelect: =Navigate(scrAccueil, ScreenTransition.Fade)
+            RadiusBottomLeft: =9
+            RadiusBottomRight: =9
+            RadiusTopLeft: =9
+            RadiusTopRight: =9
+            Size: =11
+            Text: ="◈ Tableau de bord"
+            Width: =204
+            X: =14
+            Y: =151
+      - navList_8:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(14, 33, 48, 1)
+            Height: =44
+            OnSelect: =Navigate(scrListe, ScreenTransition.Fade)
+            RadiusBottomLeft: =9
+            RadiusBottomRight: =9
+            RadiusTopLeft: =9
+            RadiusTopRight: =9
+            Size: =11
+            Text: ="▤ Mes demandes"
+            Visible: =varRole = "Employé"
+            Width: =204
+            X: =14
+            Y: =207
+      - navNew_6:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(31, 71, 82, 1)
+            Height: =44
+            OnSelect: =Set(varDemandeCourante, Blank()); Navigate(scrDemande, ScreenTransition.Fade)
+            RadiusBottomLeft: =9
+            RadiusBottomRight: =9
+            RadiusTopLeft: =9
+            RadiusTopRight: =9
+            Size: =11
+            Text: ="＋ Nouvelle demande"
+            Visible: =varRole = "Employé"
+            Width: =204
+            X: =14
+            Y: =263
+      - navReview_6:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(14, 33, 48, 1)
+            Height: =44
+            OnSelect: =Navigate(scrListe, ScreenTransition.Fade)
+            RadiusBottomLeft: =9
+            RadiusBottomRight: =9
+            RadiusTopLeft: =9
+            RadiusTopRight: =9
+            Size: =11
+            Text: ="✓ À valider"
+            Visible: =false
+            Width: =204
+            X: =14
+            Y: =207
+      - navReviewList_8:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(14, 33, 48, 1)
+            Height: =44
+            OnSelect: =Navigate(scrListe, ScreenTransition.Fade)
+            RadiusBottomLeft: =9
+            RadiusBottomRight: =9
+            RadiusTopLeft: =9
+            RadiusTopRight: =9
+            Size: =11
+            Text: ="▤ Toutes les demandes"
+            Visible: =varRole = "Responsable"
+            Width: =204
+            X: =14
+            Y: =207
+      - navBuyerList_8:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(14, 33, 48, 1)
+            Height: =44
+            OnSelect: =Navigate(scrListe, ScreenTransition.Fade)
+            RadiusBottomLeft: =9
+            RadiusBottomRight: =9
+            RadiusTopLeft: =9
+            RadiusTopRight: =9
+            Size: =11
+            Text: ="▤ Demandes approuvées"
+            Visible: =varRole = "Acheteur"
+            Width: =204
+            X: =14
+            Y: =207
+      - sideFooterRule_9:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(57, 80, 94, 1)
+            Height: =1
+            Width: =194
+            X: =18
+            Y: =Parent.Height - 108
+      - profileInitial_9:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(16, 125, 113, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =38
+            Size: =18
+            Text: =Upper(Left(User().FullName, 1))
+            Width: =36
+            X: =20
+            Y: =Parent.Height - 92
+      - profileName_11:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =25
+            Size: =10
+            Text: =User().FullName
+            Width: =155
+            X: =65
+            Y: =Parent.Height - 95
+      - profileRole_11:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(155, 189, 198, 1)
+            Height: =22
+            Size: =10
+            Text: =varRole
+            X: =65
+            Y: =Parent.Height - 71
+      - header_11:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =90
+            Width: =Parent.Width - 232
+            X: =232
+      - headerEyebrow_9:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(99, 115, 130, 1)
+            Height: =25
+            Size: =9
+            Text: ="ATLAS MOBILIER / ACHATS & APPROVISIONNEMENT"
+            Width: =Parent.Width - 630
+            X: =262
+            Y: =9
+      - headerTitle_11:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =42
+            Size: =23
+            Text: ="Centre de pilotage"
+            Width: =Parent.Width - 660
+            X: =262
+            Y: =35
+      - date_8:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(99, 115, 130, 1)
+            Height: =25
+            Size: =10
+            Text: =Text(Today(), "[$-fr-FR]dd mmmm yyyy")
+            Visible: =!varEstAdmin
+            Width: =225
+            X: =Parent.Width - 258
+            Y: =15
+      - adminCard_11:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(235, 246, 244, 1)
+            Height: =77
+            Visible: =varEstAdmin
+            Width: =305
+            X: =Parent.Width - 328
+            Y: =5
+      - adminLabel_9:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(16, 125, 113, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            Size: =9
+            Text: ="MODE DÉMONSTRATION / RÔLE"
+            Visible: =varEstAdmin
+            Width: =275
+            X: =Parent.Width - 315
+            Y: =7
+      - ddRoleSimulation_11:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            AccessibleLabel: ="Simulation du rôle métier"
+            BorderColor: =RGBA(16, 125, 113, 1)
+            ChevronBackground: =RGBA(16, 125, 113, 1)
+            Default: =varRole
+            Height: =37
+            Items: =["Employé", "Responsable", "Acheteur"]
+            Items.Value: =Value
+            OnChange: =Set(varRole, Self.Selected.Value); Set(varDemandeCourante, Blank()); Set(varDemandeValidation, Blank()); Set(varDemandeCommande, Blank()); Set(varCommandeReception, Blank())
+            Visible: =varEstAdmin
+            Width: =278
+            X: =Parent.Width - 315
+            Y: =35
+      - roleBadge_10:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(16, 125, 113, 1)
+            Fill: =RGBA(235, 246, 244, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =38
+            Size: =11
+            Text: ="ACCÈS · " & Upper(varRole)
+            Visible: =!varEstAdmin
+            Width: =278
+            X: =Parent.Width - 315
+            Y: =25
+      - heroLeft_4:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(14, 33, 48, 1)
+            Height: =178
+            Width: =Parent.Width - 288
+            X: =258
+            Y: =108
+      - heroGold_4:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(226, 184, 107, 1)
+            Height: =178
+            Width: =5
+            X: =258
+            Y: =108
+      - heroSmall_4:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(150, 203, 197, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =24
+            Size: =9
+            Text: ="VOTRE ESPACE DE TRAVAIL"
+            Width: =(Parent.Width - 314) * 0.57
+            X: =283
+            Y: =125
+      - heroWelcome_4:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =45
+            Size: =23
+            Text: ="Bonjour, " & First(Split(User().FullName, " ")).Value
+            Width: =(Parent.Width - 314) * 0.57
+            X: =283
+            Y: =154
+      - heroCopy_4:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(194, 220, 224, 1)
+            Height: =55
+            Size: =12
+            Text: =If(varRole = "Employé", "Créez vos besoins et suivez leur progression.", If(varRole = "Responsable", "Priorisez les demandes et prenez vos décisions.", "Pilotez les commandes et sécurisez les réceptions."))
+            Width: =(Parent.Width - 314) * 0.57
+            X: =283
+            Y: =201
+      - actionCard_4:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =96
+            Visible: =false
+            Width: =(Parent.Width - 314) * 0.36 - 16
+            X: =274 + (Parent.Width - 314) * 0.64
+            Y: =190
+      - metricsTitle_4:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(99, 115, 130, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =28
+            Size: =10
+            Text: ="INDICATEURS CLÉS"
+            Width: =300
+            X: =258
+            Y: =302
+      - metricsSub_4:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(99, 115, 130, 1)
+            Height: =28
+            Size: =10
+            Text: ="Données issues des demandes d’achat"
+            Width: =365
+            X: =Parent.Width - 395
+            Y: =302
+      - metricCard0_3:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =131
+            Width: =(Parent.Width - 338) / 4
+            X: =258 + 0 * ((Parent.Width - 338) / 4 + 16)
+            Y: =338
+      - metricBar0_4:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(16, 125, 113, 1)
+            Height: =4
+            Width: =(Parent.Width - 338) / 4
+            X: =258 + 0 * ((Parent.Width - 338) / 4 + 16)
+            Y: =338
+      - metricLabel0_4:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(99, 115, 130, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            Size: =9
+            Text: ="DOSSIERS"
+            Width: =(Parent.Width - 338) / 4 - 28
+            X: =258 + 0 * ((Parent.Width - 338) / 4 + 16) + 16
+            Y: =353
+      - metricValue0_7:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =43
+            Size: =20
+            Text: =If(varRole = "Employé", CountRows(colDemandesEmploye), CountRows(colDemandesTous))
+            Width: =(Parent.Width - 338) / 4 - 28
+            X: =258 + 0 * ((Parent.Width - 338) / 4 + 16) + 16
+            Y: =379
+      - metricSub0_5:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(99, 115, 130, 1)
+            Height: =24
+            Size: =10
+            Text: ="Toutes les demandes"
+            Width: =(Parent.Width - 338) / 4 - 28
+            X: =258 + 0 * ((Parent.Width - 338) / 4 + 16) + 16
+            Y: =428
+      - metricCard1_3:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =131
+            Width: =(Parent.Width - 338) / 4
+            X: =258 + 1 * ((Parent.Width - 338) / 4 + 16)
+            Y: =338
+      - metricBar1_4:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(218, 145, 48, 1)
+            Height: =4
+            Width: =(Parent.Width - 338) / 4
+            X: =258 + 1 * ((Parent.Width - 338) / 4 + 16)
+            Y: =338
+      - metricLabel1_4:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(99, 115, 130, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            Size: =9
+            Text: ="À VALIDER"
+            Width: =(Parent.Width - 338) / 4 - 28
+            X: =258 + 1 * ((Parent.Width - 338) / 4 + 16) + 16
+            Y: =353
+      - metricValue1_7:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =43
+            Size: =20
+            Text: =If(varRole = "Employé", CountRows(Filter(colDemandesEmploye, Text(ga_statut) = "En attente")), CountRows(Filter(colDemandesTous, Text(ga_statut) = "En attente")))
+            Width: =(Parent.Width - 338) / 4 - 28
+            X: =258 + 1 * ((Parent.Width - 338) / 4 + 16) + 16
+            Y: =379
+      - metricSub1_5:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(99, 115, 130, 1)
+            Height: =24
+            Size: =10
+            Text: ="En attente"
+            Width: =(Parent.Width - 338) / 4 - 28
+            X: =258 + 1 * ((Parent.Width - 338) / 4 + 16) + 16
+            Y: =428
+      - metricCard2_3:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =131
+            Width: =(Parent.Width - 338) / 4
+            X: =258 + 2 * ((Parent.Width - 338) / 4 + 16)
+            Y: =338
+      - metricBar2_4:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(48, 115, 203, 1)
+            Height: =4
+            Width: =(Parent.Width - 338) / 4
+            X: =258 + 2 * ((Parent.Width - 338) / 4 + 16)
+            Y: =338
+      - metricLabel2_4:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(99, 115, 130, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            Size: =9
+            Text: ="APPROUVÉES"
+            Width: =(Parent.Width - 338) / 4 - 28
+            X: =258 + 2 * ((Parent.Width - 338) / 4 + 16) + 16
+            Y: =353
+      - metricValue2_7:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =43
+            Size: =20
+            Text: =If(varRole = "Employé", CountRows(Filter(colDemandesEmploye, Text(ga_statut) = "Approuvée")), CountRows(Filter(colDemandesTous, Text(ga_statut) = "Approuvée")))
+            Width: =(Parent.Width - 338) / 4 - 28
+            X: =258 + 2 * ((Parent.Width - 338) / 4 + 16) + 16
+            Y: =379
+      - metricSub2_5:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(99, 115, 130, 1)
+            Height: =24
+            Size: =10
+            Text: ="Prêtes à commander"
+            Width: =(Parent.Width - 338) / 4 - 28
+            X: =258 + 2 * ((Parent.Width - 338) / 4 + 16) + 16
+            Y: =428
+      - metricCard3_4:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =131
+            Width: =(Parent.Width - 338) / 4
+            X: =258 + 3 * ((Parent.Width - 338) / 4 + 16)
+            Y: =338
+      - metricBar3_4:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(129, 91, 190, 1)
+            Height: =4
+            Width: =(Parent.Width - 338) / 4
+            X: =258 + 3 * ((Parent.Width - 338) / 4 + 16)
+            Y: =338
+      - metricLabel3_4:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(99, 115, 130, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            Size: =9
+            Text: ="ENGAGEMENT"
+            Width: =(Parent.Width - 338) / 4 - 28
+            X: =258 + 3 * ((Parent.Width - 338) / 4 + 16) + 16
+            Y: =353
+      - metricValue3_4:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =43
+            Size: =20
+            Text: =Text(If(varRole = "Employé", Sum(colDemandesEmploye, ga_montanttotal), Sum(colDemandesTous, ga_montanttotal)), "[$-fr-FR]#,##0.00") & " DT"
+            Width: =(Parent.Width - 338) / 4 - 28
+            X: =258 + 3 * ((Parent.Width - 338) / 4 + 16) + 16
+            Y: =379
+      - metricSub3_4:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(99, 115, 130, 1)
+            Height: =24
+            Size: =10
+            Text: ="Montant estimé"
+            Width: =(Parent.Width - 338) / 4 - 28
+            X: =258 + 3 * ((Parent.Width - 338) / 4 + 16) + 16
+            Y: =428
+      - recentPanel_3:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =Max(260, Parent.Height - 502)
+            Width: =(Parent.Width - 314) * 0.60
+            X: =258
+            Y: =485
+      - flowPanel_3:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =Max(260, Parent.Height - 502)
+            Width: =(Parent.Width - 314) * 0.40 - 16
+            X: =274 + (Parent.Width - 314) * 0.60
+            Y: =485
+      - recentTopAccent_2:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(16, 125, 113, 1)
+            Height: =4
+            Width: =(Parent.Width - 314) * 0.60
+            X: =258
+            Y: =485
+      - flowTopAccent_2:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(226, 184, 107, 1)
+            Height: =4
+            Width: =(Parent.Width - 314) * 0.40 - 16
+            X: =274 + (Parent.Width - 314) * 0.60
+            Y: =485
+      - recentTitle_3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =34
+            Size: =17
+            Text: ="Dernières demandes"
+            Width: =350
+            X: =279
+            Y: =501
+      - recentSubtitle_3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            Height: =24
+            Size: =10
+            Text: ="Vos dossiers récents et leur avancement"
+            Width: =(Parent.Width - 314) * 0.60 - 35
+            X: =279
+            Y: =537
+      - seeAll_2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(16, 125, 113, 1)
+            Fill: =RGBA(236, 248, 245, 1)
+            Height: =36
+            OnSelect: =Navigate(scrListe, ScreenTransition.Fade)
+            RadiusBottomLeft: =9
+            RadiusBottomRight: =9
+            RadiusTopLeft: =9
+            RadiusTopRight: =9
+            Size: =11
+            Text: ="Voir tout →"
+            Width: =112
+            X: =258 + (Parent.Width - 314) * 0.60 - 132
+            Y: =501
+      - flowTitle_3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =34
+            Size: =17
+            Text: =If(varRole = "Employé", "Mon parcours d’achat", If(varRole = "Responsable", "Suivi des validations", "Suivi des achats"))
+            Width: =(Parent.Width - 314) * 0.40 - 16 - 38
+            X: =274 + (Parent.Width - 314) * 0.60 + 20
+            Y: =501
+      - flowSubtitle_3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            Height: =24
+            Size: =10
+            Text: ="Répartition des dossiers par statut"
+            Width: =(Parent.Width - 314) * 0.40 - 16 - 38
+            X: =274 + (Parent.Width - 314) * 0.60 + 20
+            Y: =537
+      - htmlRecent_3:
+          Control: HtmlViewer@2.1.0
+          Properties:
+            Height: =Max(135, Parent.Height - 600)
+            HtmlText: |-
+              ="<div style='font-family:Segoe UI,Arial,sans-serif;font-size:12px;color:#142d38;height:100%;overflow-y:auto;box-sizing:border-box;padding:0 2px'>" & If(IsEmpty(If(varRole = "Employé", colDemandesEmploye, colDemandesTous)), "<div style='padding:18px;color:#64748b'>Aucune demande récente.</div>", Concat(FirstN(SortByColumns(If(varRole = "Employé", colDemandesEmploye, colDemandesTous), "ga_datededemande", SortOrder.Descending), 7) As dossier, "<div style='display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid #e8eef0;background:#fff'><div><b style='font-size:13px'>" & dossier.ga_numero & "</b><div style='color:#738395;font-size:11px;margin-top:3px'>" & Text(dossier.ga_departement) & " · " & Text(dossier.ga_datededemande, "[$-fr-FR]dd/mm/yyyy") & "</div></div><div style='text-align:right;white-space:nowrap'><b>" & Text(dossier.ga_montanttotal, "0.00") & " DT</b><div style='margin-top:4px;color:" & Switch(Text(dossier.ga_statut), "Brouillon", "#64748b", "En attente", "#b7791f", "Approuvée", "#0f766e", "Refusée", "#b91c1c", "#2563eb") & ";font-size:11px;font-weight:600'>" & Text(dossier.ga_statut) & "</div></div></div>")) & "</div>"
+            Width: =(Parent.Width - 314) * 0.60 - 42
+            X: =279
+            Y: =572
+      - htmlFlow_2:
+          Control: HtmlViewer@2.1.0
+          Properties:
+            Height: =Max(160, Parent.Height - 604)
+            HtmlText: ="<div style='font-family:Segoe UI,Arial,sans-serif;color:#142d38;font-size:12px;padding:4px 2px;box-sizing:border-box'>" & "<div style='margin-bottom:11px'><div style='display:flex;justify-content:space-between;margin-bottom:5px'><span style='font-weight:600'>" & "01 Brouillon" & "</span><b>" & Text(If(varRole = "Employé", CountRows(Filter(colDemandesEmploye, Text(ga_statut) = "Brouillon")), CountRows(Filter(colDemandesTous, Text(ga_statut) = "Brouillon")))) & "</b></div><div style='height:7px;background:#e9eff2;border-radius:6px;overflow:hidden'><div style='height:7px;background:#64748b;border-radius:6px;width:" & Text(If(If(varRole = "Employé", CountRows(colDemandesEmploye), CountRows(colDemandesTous)) = 0, 0, Round(100 * If(varRole = "Employé", CountRows(Filter(colDemandesEmploye, Text(ga_statut) = "Brouillon")), CountRows(Filter(colDemandesTous, Text(ga_statut) = "Brouillon"))) / If(varRole = "Employé", CountRows(colDemandesEmploye), CountRows(colDemandesTous)), 0)), "0") & "%'></div></div></div>" & "<div style='margin-bottom:11px'><div style='display:flex;justify-content:space-between;margin-bottom:5px'><span style='font-weight:600'>" & "02 En attente" & "</span><b>" & Text(If(varRole = "Employé", CountRows(Filter(colDemandesEmploye, Text(ga_statut) = "En attente")), CountRows(Filter(colDemandesTous, Text(ga_statut) = "En attente")))) & "</b></div><div style='height:7px;background:#e9eff2;border-radius:6px;overflow:hidden'><div style='height:7px;background:#d97706;border-radius:6px;width:" & Text(If(If(varRole = "Employé", CountRows(colDemandesEmploye), CountRows(colDemandesTous)) = 0, 0, Round(100 * If(varRole = "Employé", CountRows(Filter(colDemandesEmploye, Text(ga_statut) = "En attente")), CountRows(Filter(colDemandesTous, Text(ga_statut) = "En attente"))) / If(varRole = "Employé", CountRows(colDemandesEmploye), CountRows(colDemandesTous)), 0)), "0") & "%'></div></div></div>" & "<div style='margin-bottom:11px'><div style='display:flex;justify-content:space-between;margin-bottom:5px'><span style='font-weight:600'>" & "03 Approuvée" & "</span><b>" & Text(If(varRole = "Employé", CountRows(Filter(colDemandesEmploye, Text(ga_statut) = "Approuvée")), CountRows(Filter(colDemandesTous, Text(ga_statut) = "Approuvée")))) & "</b></div><div style='height:7px;background:#e9eff2;border-radius:6px;overflow:hidden'><div style='height:7px;background:#0f766e;border-radius:6px;width:" & Text(If(If(varRole = "Employé", CountRows(colDemandesEmploye), CountRows(colDemandesTous)) = 0, 0, Round(100 * If(varRole = "Employé", CountRows(Filter(colDemandesEmploye, Text(ga_statut) = "Approuvée")), CountRows(Filter(colDemandesTous, Text(ga_statut) = "Approuvée"))) / If(varRole = "Employé", CountRows(colDemandesEmploye), CountRows(colDemandesTous)), 0)), "0") & "%'></div></div></div>" & "<div style='margin-bottom:11px'><div style='display:flex;justify-content:space-between;margin-bottom:5px'><span style='font-weight:600'>" & "04 Commandée" & "</span><b>" & Text(If(varRole = "Employé", CountRows(Filter(colDemandesEmploye, Text(ga_statut) = "Commandée")), CountRows(Filter(colDemandesTous, Text(ga_statut) = "Commandée")))) & "</b></div><div style='height:7px;background:#e9eff2;border-radius:6px;overflow:hidden'><div style='height:7px;background:#2563eb;border-radius:6px;width:" & Text(If(If(varRole = "Employé", CountRows(colDemandesEmploye), CountRows(colDemandesTous)) = 0, 0, Round(100 * If(varRole = "Employé", CountRows(Filter(colDemandesEmploye, Text(ga_statut) = "Commandée")), CountRows(Filter(colDemandesTous, Text(ga_statut) = "Commandée"))) / If(varRole = "Employé", CountRows(colDemandesEmploye), CountRows(colDemandesTous)), 0)), "0") & "%'></div></div></div>" & "<div style='margin-bottom:11px'><div style='display:flex;justify-content:space-between;margin-bottom:5px'><span style='font-weight:600'>" & "05 Reçue" & "</span><b>" & Text(If(varRole = "Employé", CountRows(Filter(colDemandesEmploye, Text(ga_statut) = "Reçue")), CountRows(Filter(colDemandesTous, Text(ga_statut) = "Reçue")))) & "</b></div><div style='height:7px;background:#e9eff2;border-radius:6px;overflow:hidden'><div style='height:7px;background:#7c3aed;border-radius:6px;width:" & Text(If(If(varRole = "Employé", CountRows(colDemandesEmploye), CountRows(colDemandesTous)) = 0, 0, Round(100 * If(varRole = "Employé", CountRows(Filter(colDemandesEmploye, Text(ga_statut) = "Reçue")), CountRows(Filter(colDemandesTous, Text(ga_statut) = "Reçue"))) / If(varRole = "Employé", CountRows(colDemandesEmploye), CountRows(colDemandesTous)), 0)), "0") & "%'></div></div></div>" & "</div>"
+            Width: =(Parent.Width - 314) * 0.40 - 16 - 40
+            X: =274 + (Parent.Width - 314) * 0.60 + 20
+            Y: =575
+      - deniedCover_4:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(246, 248, 250, 1)
+            Height: =Parent.Height
+            Visible: =varRole = "Aucun"
+            Width: =Parent.Width
+      - deniedTitle_4:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =55
+            Size: =23
+            Text: ="Accès non autorisé"
+            Visible: =varRole = "Aucun"
+            Width: =480
+            X: =Parent.Width / 2 - 240
+            Y: =Parent.Height / 2 - 55
+      - deniedText_4:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(99, 115, 130, 1)
+            Height: =45
+            Size: =12
+            Text: ="Votre adresse doit être enregistrée dans Utilisateur applicatif."
+            Visible: =varRole = "Aucun"
+            Width: =580
+            X: =Parent.Width / 2 - 290
+            Y: =Parent.Height / 2 + 5

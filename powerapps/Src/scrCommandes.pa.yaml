@@ -1,0 +1,644 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  scrCommandes:
+    Properties:
+      Fill: =RGBA(242, 246, 248, 1)
+      OnVisible: =Set(varPage, "orders")
+    Children:
+      - sideBase_9:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(14, 33, 48, 1)
+            Height: =Parent.Height
+            Width: =232
+      - logoAccent_2:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(226, 184, 107, 1)
+            Height: =40
+            Width: =5
+            X: =20
+            Y: =24
+      - brand_9:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =38
+            Size: =25
+            Text: ="ATLAS"
+            Width: =175
+            X: =35
+            Y: =20
+      - brandSub_9:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(157, 187, 193, 1)
+            Height: =22
+            Size: =9
+            Text: ="PROCUREMENT HUB"
+            Width: =175
+            X: =35
+            Y: =58
+      - navCaption_9:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(136, 168, 179, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =24
+            Size: =9
+            Text: ="ESPACE DE TRAVAIL"
+            Width: =195
+            X: =20
+            Y: =115
+      - navHome_8:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(14, 33, 48, 1)
+            Height: =44
+            OnSelect: =Navigate(scrAccueil, ScreenTransition.Fade)
+            RadiusBottomLeft: =9
+            RadiusBottomRight: =9
+            RadiusTopLeft: =9
+            RadiusTopRight: =9
+            Size: =11
+            Text: ="◈ Tableau de bord"
+            Width: =204
+            X: =14
+            Y: =151
+      - navList_5:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(14, 33, 48, 1)
+            Height: =44
+            OnSelect: =Navigate(scrListe, ScreenTransition.Fade)
+            RadiusBottomLeft: =9
+            RadiusBottomRight: =9
+            RadiusTopLeft: =9
+            RadiusTopRight: =9
+            Size: =11
+            Text: ="▤ Mes demandes"
+            Visible: =varRole = "Employé"
+            Width: =204
+            X: =14
+            Y: =207
+      - navNew_5:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(31, 71, 82, 1)
+            Height: =44
+            OnSelect: =Set(varDemandeCourante, Blank()); Navigate(scrDemande, ScreenTransition.Fade)
+            RadiusBottomLeft: =9
+            RadiusBottomRight: =9
+            RadiusTopLeft: =9
+            RadiusTopRight: =9
+            Size: =11
+            Text: ="＋ Nouvelle demande"
+            Visible: =varRole = "Employé"
+            Width: =204
+            X: =14
+            Y: =263
+      - navReviewList_5:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(14, 33, 48, 1)
+            Height: =44
+            OnSelect: =Navigate(scrListe, ScreenTransition.Fade)
+            RadiusBottomLeft: =9
+            RadiusBottomRight: =9
+            RadiusTopLeft: =9
+            RadiusTopRight: =9
+            Size: =11
+            Text: ="▤ Toutes les demandes"
+            Visible: =varRole = "Responsable"
+            Width: =204
+            X: =14
+            Y: =207
+      - navBuyerList_6:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(14, 33, 48, 1)
+            Height: =44
+            OnSelect: =Navigate(scrListe, ScreenTransition.Fade)
+            RadiusBottomLeft: =9
+            RadiusBottomRight: =9
+            RadiusTopLeft: =9
+            RadiusTopRight: =9
+            Size: =11
+            Text: ="▤ Demandes approuvées"
+            Visible: =varRole = "Acheteur"
+            Width: =204
+            X: =14
+            Y: =207
+      - profileLine_2:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(57, 80, 94, 1)
+            Height: =1
+            Width: =194
+            X: =18
+            Y: =Parent.Height - 108
+      - avatar_2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(16, 125, 113, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =38
+            Size: =18
+            Text: =Upper(Left(User().FullName, 1))
+            Width: =36
+            X: =20
+            Y: =Parent.Height - 92
+      - profileName_9:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =25
+            Size: =10
+            Text: =User().FullName
+            Width: =155
+            X: =65
+            Y: =Parent.Height - 95
+      - profileRole_9:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(155, 189, 198, 1)
+            Height: =22
+            Size: =10
+            Text: =varRole
+            X: =65
+            Y: =Parent.Height - 71
+      - header_9:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =90
+            Width: =Parent.Width - 232
+            X: =232
+      - crumb_2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(99, 115, 130, 1)
+            Height: =25
+            Size: =9
+            Text: ="ATLAS MOBILIER / ACHATS & APPROVISIONNEMENT"
+            Width: =Parent.Width - 630
+            X: =262
+            Y: =9
+      - headerTitle_9:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =42
+            Size: =23
+            Text: ="Commandes fournisseurs"
+            Width: =Parent.Width - 660
+            X: =262
+            Y: =35
+      - date_5:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(99, 115, 130, 1)
+            Height: =25
+            Size: =10
+            Text: =Text(Today(), "[$-fr-FR]dd mmmm yyyy")
+            Visible: =!varEstAdmin
+            Width: =225
+            X: =Parent.Width - 258
+            Y: =15
+      - adminCard_9:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(235, 246, 244, 1)
+            Height: =77
+            Visible: =varEstAdmin
+            Width: =305
+            X: =Parent.Width - 328
+            Y: =5
+      - adminLabel_4:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(16, 125, 113, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            Size: =9
+            Text: ="MODE DÉMONSTRATION / RÔLE"
+            Visible: =varEstAdmin
+            Width: =275
+            X: =Parent.Width - 315
+            Y: =7
+      - ddRoleSimulation_9:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            AccessibleLabel: ="Simulation du rôle métier"
+            BorderColor: =RGBA(16, 125, 113, 1)
+            ChevronBackground: =RGBA(16, 125, 113, 1)
+            Default: =varRole
+            Height: =37
+            Items: =["Employé", "Responsable", "Acheteur"]
+            Items.Value: =Value
+            OnChange: =Set(varRole, Self.Selected.Value); Set(varDemandeCourante, Blank()); Set(varDemandeValidation, Blank()); Set(varDemandeCommande, Blank()); Set(varCommandeReception, Blank())
+            Visible: =varEstAdmin
+            Width: =278
+            X: =Parent.Width - 315
+            Y: =35
+      - roleBadge_6:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(16, 125, 113, 1)
+            Fill: =RGBA(235, 246, 244, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =38
+            Size: =11
+            Text: ="ACCÈS · " & Upper(varRole)
+            Visible: =!varEstAdmin
+            Width: =278
+            X: =Parent.Width - 315
+            Y: =25
+      - hero_6:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(14, 33, 48, 1)
+            Height: =112
+            Width: =Parent.Width - 290
+            X: =258
+            Y: =108
+      - heroGold_2:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(226, 184, 107, 1)
+            Height: =112
+            Width: =5
+            X: =258
+            Y: =108
+      - heroTag_3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(154, 210, 205, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =23
+            Size: =9
+            Text: ="ESPACE ACHETEUR / COMMANDES"
+            Width: =500
+            X: =281
+            Y: =119
+      - heroTitle_6:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =38
+            Size: =20
+            Text: ="Du besoin validé à la commande."
+            Width: =Parent.Width - 600
+            X: =281
+            Y: =145
+      - heroSub_3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(207, 228, 230, 1)
+            Height: =25
+            Size: =10
+            Text: ="Sélectionnez une demande approuvée, puis choisissez son fournisseur."
+            Width: =Parent.Width - 600
+            X: =281
+            Y: =183
+      - kpi0_3:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =93
+            Width: =(Parent.Width - 338) / 3
+            X: =258 + 0 * ((Parent.Width - 338) / 3 + 16)
+            Y: =238
+      - kpiAccent0_3:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(16, 125, 113, 1)
+            Height: =93
+            Width: =4
+            X: =258 + 0 * ((Parent.Width - 338) / 3 + 16)
+            Y: =238
+      - kpiLabel0_2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =23
+            Size: =9
+            Text: ="PRÊTES À COMMANDER"
+            Width: =(Parent.Width - 338) / 3 - 30
+            X: =258 + 0 * ((Parent.Width - 338) / 3 + 16) + 16
+            Y: =249
+      - kpiValue0_3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =46
+            Size: =22
+            Text: =CountRows(Filter(colDemandesTous, Text(ga_statut) = "Approuvée"))
+            Width: =(Parent.Width - 338) / 3 - 30
+            X: =258 + 0 * ((Parent.Width - 338) / 3 + 16) + 16
+            Y: =271
+      - kpi1_3:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =93
+            Width: =(Parent.Width - 338) / 3
+            X: =258 + 1 * ((Parent.Width - 338) / 3 + 16)
+            Y: =238
+      - kpiAccent1_3:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(37, 99, 235, 1)
+            Height: =93
+            Width: =4
+            X: =258 + 1 * ((Parent.Width - 338) / 3 + 16)
+            Y: =238
+      - kpiLabel1_2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =23
+            Size: =9
+            Text: ="DÉJÀ COMMANDÉES"
+            Width: =(Parent.Width - 338) / 3 - 30
+            X: =258 + 1 * ((Parent.Width - 338) / 3 + 16) + 16
+            Y: =249
+      - kpiValue1_3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =46
+            Size: =22
+            Text: =CountRows(Filter(colDemandesTous, Text(ga_statut) = "Commandée"))
+            Width: =(Parent.Width - 338) / 3 - 30
+            X: =258 + 1 * ((Parent.Width - 338) / 3 + 16) + 16
+            Y: =271
+      - kpi2_3:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =93
+            Width: =(Parent.Width - 338) / 3
+            X: =258 + 2 * ((Parent.Width - 338) / 3 + 16)
+            Y: =238
+      - kpiAccent2_3:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(124, 58, 237, 1)
+            Height: =93
+            Width: =4
+            X: =258 + 2 * ((Parent.Width - 338) / 3 + 16)
+            Y: =238
+      - kpiLabel2_2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =23
+            Size: =9
+            Text: ="RÉCEPTIONNÉES"
+            Width: =(Parent.Width - 338) / 3 - 30
+            X: =258 + 2 * ((Parent.Width - 338) / 3 + 16) + 16
+            Y: =249
+      - kpiValue2_3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =46
+            Size: =22
+            Text: =CountRows(Filter(colDemandesTous, Text(ga_statut) = "Reçue"))
+            Width: =(Parent.Width - 338) / 3 - 30
+            X: =258 + 2 * ((Parent.Width - 338) / 3 + 16) + 16
+            Y: =271
+      - dossierPanel_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =Parent.Height - 372
+            Width: =(Parent.Width - 306) * 0.53
+            X: =258
+            Y: =350
+      - orderPanel_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =Parent.Height - 372
+            Width: =(Parent.Width - 306) * 0.47 - 16
+            X: =274 + (Parent.Width - 306) * 0.53
+            Y: =350
+      - dossierAccent_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(16, 125, 113, 1)
+            Height: =4
+            Width: =(Parent.Width - 306) * 0.53
+            X: =258
+            Y: =350
+      - orderAccent_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(226, 184, 107, 1)
+            Height: =4
+            Width: =(Parent.Width - 306) * 0.47 - 16
+            X: =274 + (Parent.Width - 306) * 0.53
+            Y: =350
+      - dossierHeading_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =34
+            Size: =17
+            Text: ="Demande sélectionnée"
+            Width: =(Parent.Width - 306) * 0.53 - 42
+            X: =279
+            Y: =366
+      - dossierNumber_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =43
+            Size: =20
+            Text: =If(IsBlank(varDemandeCommande), "Aucune demande sélectionnée", varDemandeCommande.ga_numero)
+            Width: =(Parent.Width - 306) * 0.53 - 42
+            X: =279
+            Y: =407
+      - dossierStatus_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(16, 125, 113, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =34
+            Size: =11
+            Text: =If(IsBlank(varDemandeCommande), "Ouvrez une demande approuvée depuis sa fiche.", Text(varDemandeCommande.ga_statut))
+            Width: =(Parent.Width - 306) * 0.53 - 42
+            X: =279
+            Y: =452
+      - dossierDept_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            Height: =34
+            Size: =11
+            Text: =If(IsBlank(varDemandeCommande), "", "DÉPARTEMENT   " & Text(varDemandeCommande.ga_departement))
+            Width: =(Parent.Width - 306) * 0.53 - 42
+            X: =279
+            Y: =503
+      - dossierOwner_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            Size: =10
+            Text: =If(IsBlank(varDemandeCommande), "", "DEMANDEUR   " & varDemandeCommande.ga_demandeur)
+            Width: =(Parent.Width - 306) * 0.53 - 42
+            X: =279
+            Y: =544
+      - dossierAmount_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(16, 125, 113, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =45
+            Size: =18
+            Text: =If(IsBlank(varDemandeCommande), "", "TOTAL ESTIMÉ   " & Text(varDemandeCommande.ga_montanttotal, "0.00") & " DT")
+            Width: =(Parent.Width - 306) * 0.53 - 42
+            X: =279
+            Y: =596
+      - returnDetail_1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(37, 99, 175, 1)
+            Height: =41
+            OnSelect: =Navigate(scrDetailDemande, ScreenTransition.Fade)
+            RadiusBottomLeft: =9
+            RadiusBottomRight: =9
+            RadiusTopLeft: =9
+            RadiusTopRight: =9
+            Text: ="‹ Retour au dossier"
+            Width: =(Parent.Width - 306) * 0.53 - 42
+            X: =279
+            Y: =Parent.Height - 83
+      - orderHeading_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =35
+            Size: =17
+            Text: ="Préparer la commande"
+            Width: =(Parent.Width - 306) * 0.47 - 16 - 38
+            X: =274 + (Parent.Width - 306) * 0.53 + 19
+            Y: =366
+      - orderInstructions_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            Height: =47
+            Size: =11
+            Text: ="Choisissez le fournisseur pour le dossier approuvé."
+            Width: =(Parent.Width - 306) * 0.47 - 16 - 38
+            X: =274 + (Parent.Width - 306) * 0.53 + 19
+            Y: =410
+      - supplierLabel_2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =23
+            Size: =10
+            Text: ="FOURNISSEUR"
+            Width: =(Parent.Width - 306) * 0.47 - 16 - 38
+            X: =274 + (Parent.Width - 306) * 0.53 + 19
+            Y: =478
+      - ddlFournisseur_3:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            AccessibleLabel: ="Choisir le fournisseur"
+            Height: =42
+            Items: =Fournisseur
+            Items.Value: =ga_nomdufournisseur
+            Width: =(Parent.Width - 306) * 0.47 - 16 - 38
+            X: =274 + (Parent.Width - 306) * 0.53 + 19
+            Y: =507
+      - orderDate_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            Height: =33
+            Size: =11
+            Text: ="DATE DE COMMANDE   " & Text(Today(), "[$-fr-FR]dd/mm/yyyy")
+            Width: =(Parent.Width - 306) * 0.47 - 16 - 38
+            X: =274 + (Parent.Width - 306) * 0.53 + 19
+            Y: =575
+      - orderHint_1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(100, 116, 139, 1)
+            Height: =65
+            Size: =10
+            Text: ="La commande ne peut être créée que pour une demande approuvée et non encore commandée."
+            Width: =(Parent.Width - 306) * 0.47 - 16 - 38
+            X: =274 + (Parent.Width - 306) * 0.53 + 19
+            Y: =620
+      - btnConfirmerCommande_1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(16, 125, 113, 1)
+            Height: =43
+            OnSelect: |-
+              =If(varRole <> "Acheteur" || IsBlank(varDemandeCommande) || IsBlank(ddlFournisseur_3.Selected), Notify("Sélectionnez une demande et un fournisseur.", NotificationType.Warning), IfError(With({demandeActuelle: LookUp('Demande d''achat', ga_numero = varDemandeCommande.ga_numero)}, If(demandeActuelle.ga_statut <> 'Statut de la demande'.Approuvée, Notify("Cette demande n'est plus approuvée.", NotificationType.Warning), Set(varNouvelleCommande, Patch('Commande d''achat', Defaults('Commande d''achat'), {ga_Demande: demandeActuelle, ga_Fournisseur: ddlFournisseur_3.Selected, ga_datedecommande: Today(), ga_statut: 'Statut de la commande'.Commandée})); Patch('Demande d''achat', demandeActuelle, {ga_statut: 'Statut de la demande'.Commandée}); Refresh('Demande d''achat'); Refresh('Commande d''achat'); ClearCollect(colDemandesTous, 'Demande d''achat'); Set(varDemandeCommande, Blank()); Notify("Commande créée.", NotificationType.Success); Navigate(scrListe, ScreenTransition.Fade))), Notify("Erreur : " & FirstError.Message, NotificationType.Error)))
+            RadiusBottomLeft: =9
+            RadiusBottomRight: =9
+            RadiusTopLeft: =9
+            RadiusTopRight: =9
+            Text: ="▣ Confirmer la commande"
+            Visible: =varRole = "Acheteur" && !IsBlank(varDemandeCommande) && varDemandeCommande.ga_statut = 'Statut de la demande'.Approuvée
+            Width: =(Parent.Width - 306) * 0.47 - 16 - 38
+            X: =274 + (Parent.Width - 306) * 0.53 + 19
+            Y: =Parent.Height - 83
+      - gate_5:
+          Control: Rectangle@2.3.0
+          Properties:
+            Fill: =RGBA(247, 248, 245, 1)
+            Height: =Parent.Height - 90
+            Visible: =varRole <> "Acheteur"
+            Width: =Parent.Width - 232
+            X: =232
+            Y: =90
+      - gateText_5:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(14, 33, 48, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =70
+            Size: =19
+            Text: ="Accès réservé au rôle Acheteur"
+            Visible: =varRole <> "Acheteur"
+            Width: =540
+            X: =232 + (Parent.Width - 232) / 2 - 270
+            Y: =Parent.Height / 2 - 35

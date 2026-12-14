@@ -1,0 +1,299 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ga_sharedcommondataserviceforapps_8f3a1"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_approvals_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ga_sharedapprovals_fbbfb"
+        },
+        "api": {
+          "name": "shared_approvals"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ga_sharedoffice365_b94e0"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Lorsqu_une_ligne_est_ajoutée,_modifiée_ou_supprimée": {
+          "metadata": {
+            "operationMetadataId": "40b6023c-f9ee-45b3-b2a8-47d08790353a"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "ga_demandedachat",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "ga_statut",
+              "subscriptionRequest/filterexpression": "ga_statut eq 122660001"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Try": {
+          "actions": {
+            "Lire_config": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "eca69bc2-5c30-4bb6-a5fb-1400237fc120"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "ga_configurations",
+                  "$filter": "ga_nomduparametre eq 'E-mail du responsable'",
+                  "$top": 1
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "EmailResp": {
+              "runAfter": {
+                "Lire_config": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "e8e91fcb-0247-4b42-b65b-28b23d06a047"
+              },
+              "type": "Compose",
+              "inputs": "@first(outputs('Lire_config')?['body/value'])?['ga_valeur']"
+            },
+            "Demande_actuelle": {
+              "runAfter": {
+                "Approbation": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "b6bc4ab1-ee53-4697-b040-20be29f69627"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "ga_demandedachats",
+                  "recordId": "@triggerOutputs()?['body/ga_demandedachatid']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Encore_en_attente": {
+              "actions": {
+                "Decision": {
+                  "actions": {
+                    "Mettre_à_jour_une_ligne": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "3098261c-86b4-41ba-85ed-7ce20e5161a2"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "ga_demandedachats",
+                          "recordId": "@triggerOutputs()?['body/ga_demandedachatid']",
+                          "item/ga_statut": 122660002,
+                          "item/ga_datededecision": "@utcNow()"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runAfter": {},
+                  "else": {
+                    "actions": {
+                      "Mettre_à_jour_une_ligne_2": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "b743870a-87ad-46a6-89f5-81585b6fb217"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "UpdateRecord",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "ga_demandedachats",
+                            "recordId": "@triggerOutputs()?['body/ga_demandedachatid']",
+                            "item/ga_statut": 122660003,
+                            "item/ga_datededecision": "@utcNow()",
+                            "item/ga_motifdedecision": "@coalesce(first(outputs('Approbation')?['body/responses'])?['comments'], 'Motif non précisé')"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    }
+                  },
+                  "expression": {
+                    "equals": [
+                      "@outputs('Approbation')?['body/outcome']",
+                      "Approve"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "06e382d8-3144-4128-ae86-8cd8fb6c3bed"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {
+                "Demande_actuelle": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "equals": [
+                  "@outputs('Demande_actuelle')?['body/ga_statut']",
+                  122660001
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "23826428-db1a-4d20-8bc9-f96b6afa1c36"
+              },
+              "type": "If"
+            },
+            "Approbation": {
+              "runAfter": {
+                "EmailResp": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "c3ee00ff-2d7d-44c3-8d43-5fee5746376d"
+              },
+              "type": "OpenApiConnectionWebhook",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_approvals_1",
+                  "operationId": "StartAndWaitForAnApproval",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals"
+                },
+                "parameters": {
+                  "approvalType": "Basic",
+                  "WebhookApprovalCreationInput/title": "Validation de la demande @{triggerOutputs()?['body/ga_numero']}",
+                  "WebhookApprovalCreationInput/assignedTo": "@outputs('EmailResp')",
+                  "WebhookApprovalCreationInput/details": "**Demande :** @{triggerOutputs()?['body/ga_numero']}\n**Demandeur :** @{triggerOutputs()?['body/ga_demandeur']}\n**Montant total :** @{triggerOutputs()?['body/ga_montanttotal']} DT\n\nMerci d'approuver ou de refuser. **En cas de refus, écrivez le motif dans le commentaire.**",
+                  "WebhookApprovalCreationInput/enableNotifications": true,
+                  "WebhookApprovalCreationInput/enableReassignment": true
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "923c57f7-0a15-4a0f-8527-dd3d5680a1f0"
+          },
+          "type": "Scope"
+        },
+        "Catch": {
+          "actions": {
+            "Envoyer_un_e-mail_d_échec": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "dc2de11a-b8b4-436e-a826-42e4c22d9720"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                },
+                "parameters": {
+                  "emailMessage/To": "fida.ghourabi@etudiant-fst.utm.tn",
+                  "emailMessage/Subject": "ÉCHEC - Flux 1 Approbation",
+                  "emailMessage/Body": "<p>Le flux a échoué pour la demande @{triggerOutputs()?['body/ga_numero']}.</p><p>Identifiant d'exécution : @{workflow()?['run']?['name']}</p>",
+                  "emailMessage/Importance": "Normal"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Terminer": {
+              "runAfter": {
+                "Envoyer_un_e-mail_d_échec": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "0ba9a1fb-52dc-45e6-93e4-aea61a629d83"
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "Erreur",
+                  "message": "Une action du bloc Try a échoué"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "aecdf570-ef13-4592-a2b1-df1e313a72ad"
+          },
+          "type": "Scope"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

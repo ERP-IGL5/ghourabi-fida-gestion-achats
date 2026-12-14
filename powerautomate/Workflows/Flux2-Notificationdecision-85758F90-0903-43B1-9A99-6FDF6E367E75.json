@@ -1,0 +1,159 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ga_sharedcommondataserviceforapps_8f3a1"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ga_sharedoffice365_b94e0"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Lorsqu_une_ligne_est_ajoutée,_modifiée_ou_supprimée": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "ga_demandedachat",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "ga_statut",
+              "subscriptionRequest/filterexpression": "ga_statut eq 122660002 or ga_statut eq 122660003"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Try": {
+          "actions": {
+            "Est_approuvee": {
+              "actions": {
+                "Envoyer_e-mail_approuvée": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                    },
+                    "parameters": {
+                      "emailMessage/To": "@triggerOutputs()?['body/ga_demandeur']",
+                      "emailMessage/Subject": "Votre demande @{triggerOutputs()?['body/ga_numero']} est approuvée",
+                      "emailMessage/Body": "<p>Bonjour,</p><p>Votre demande d'achat @{triggerOutputs()?['body/ga_numero']} d'un montant de @{triggerOutputs()?['body/ga_montanttotal']} DT a été approuvée.<br>L'acheteur va maintenant passer la commande.</p><p>Atlas Mobilier - Procurement Hub</p>",
+                      "emailMessage/Importance": "Normal"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "else": {
+                "actions": {
+                  "Envoyer_e-mail_refusée": {
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_office365",
+                        "operationId": "SendEmailV2",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                      },
+                      "parameters": {
+                        "emailMessage/To": "@triggerOutputs()?['body/ga_demandeur']",
+                        "emailMessage/Subject": "Votre demande @{triggerOutputs()?['body/ga_numero']} est refusée",
+                        "emailMessage/Body": "<p>Bonjour,</p><p>Votre demande d'achat @{triggerOutputs()?['body/ga_numero']} a été refusée.<br>Motif : @{triggerOutputs()?['body/ga_motifdedecision']}</p><p>Atlas Mobilier - Procurement Hub</p>",
+                        "emailMessage/Importance": "Normal"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@triggerOutputs()?['body/ga_statut']",
+                  122660002
+                ]
+              },
+              "type": "If"
+            }
+          },
+          "type": "Scope"
+        },
+        "Catch": {
+          "actions": {
+            "Envoyer_un_e-mail_d_échec": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                },
+                "parameters": {
+                  "emailMessage/To": "fida.ghourabi@etudiant-fst.utm.tn",
+                  "emailMessage/Subject": "ÉCHEC - Flux 2 Notification",
+                  "emailMessage/Body": "<p>Le flux a échoué pour la demande @{triggerOutputs()?['body/ga_numero']}.</p><p>Identifiant d'exécution : @{workflow()?['run']?['name']}</p>",
+                  "emailMessage/Importance": "Normal"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Terminer": {
+              "runAfter": {
+                "Envoyer_un_e-mail_d_échec": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "Erreur",
+                  "message": "Une action du bloc Try a échoué"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "type": "Scope"
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

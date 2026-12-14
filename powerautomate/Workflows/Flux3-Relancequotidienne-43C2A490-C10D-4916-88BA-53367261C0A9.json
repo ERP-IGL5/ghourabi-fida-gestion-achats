@@ -1,0 +1,351 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ga_sharedcommondataserviceforapps_8f3a1"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ga_sharedoffice365_b94e0"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Périodicité": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "W. Central Africa Standard Time",
+            "startTime": "2026-12-15T08:00:00",
+            "schedule": {
+              "hours": [
+                "8"
+              ],
+              "minutes": [
+                0
+              ]
+            }
+          },
+          "evaluatedRecurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "startTime": "2026-12-15T08:00:00",
+            "timeZone": "W. Central Africa Standard Time",
+            "schedule": {
+              "hours": [
+                "8"
+              ],
+              "minutes": [
+                0
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "d8777402-a9ed-4ea5-acb7-ef105f52127a"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "Initialiser_listeDemandes": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "c259b370-c00d-4638-9726-49e3148fb16d"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "listeDemandes",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          }
+        },
+        "Initialiser_nbRelances": {
+          "runAfter": {
+            "Initialiser_listeDemandes": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1875fdce-0e15-403d-90b3-eba0eb9f8075"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "nbRelances",
+                "type": "integer",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "Try": {
+          "actions": {
+            "Lire_delai": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "45c7cbe2-d024-4564-9747-5bf5bcec5ff1"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "ga_configurations",
+                  "$filter": "ga_nomduparametre eq 'Délai de relance (jours)'",
+                  "$top": 1
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Delai": {
+              "runAfter": {
+                "Lire_delai": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "1ca8dc34-23a7-487d-8a27-4a73d7dbeb9b"
+              },
+              "type": "Compose",
+              "inputs": "@int(coalesce(first(outputs('Lire_delai')?['body/value'])?['ga_valeur'], '3'))"
+            },
+            "Seuil": {
+              "runAfter": {
+                "Delai": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "d9e7cc27-015f-4b9d-bcee-3ad12d7aa932"
+              },
+              "type": "Compose",
+              "inputs": "@formatDateTime(addDays(utcNow(), mul(-1, outputs('Delai'))), 'yyyy-MM-ddTHH:mm:ssZ')"
+            },
+            "Lire_email": {
+              "runAfter": {
+                "Seuil": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "b5acc172-1abb-4a87-84c1-64f53d9aec98"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "ga_configurations",
+                  "$filter": "ga_nomduparametre eq 'E-mail du responsable'",
+                  "$top": 1
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Demandes_en_retard": {
+              "runAfter": {
+                "Lire_email": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "48101dfc-29fe-4232-9371-03ae5981f3b1"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "ga_demandedachats",
+                  "$filter": "ga_statut eq 122660001 and ga_datedesoumission lt @{outputs('Seuil')}"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Boucle": {
+              "foreach": "@outputs('Demandes_en_retard')?['body/value']",
+              "actions": {
+                "Ajouter_à_la_variable_de_chaîne": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "95b7e90f-ae09-4095-a235-382630a5e176"
+                  },
+                  "type": "AppendToStringVariable",
+                  "inputs": {
+                    "name": "listeDemandes",
+                    "value": "<li>@{items('Boucle')?['ga_numero']} - @{items('Boucle')?['ga_demandeur']} - @{items('Boucle')?['ga_montanttotal']} DT</li>"
+                  }
+                },
+                "Incrémenter_la_variable": {
+                  "runAfter": {
+                    "Ajouter_à_la_variable_de_chaîne": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "4f8c0869-0b5e-4149-8759-3ac1d8c0bc45"
+                  },
+                  "type": "IncrementVariable",
+                  "inputs": {
+                    "name": "nbRelances",
+                    "value": 1
+                  }
+                }
+              },
+              "runAfter": {
+                "Demandes_en_retard": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "7a079b3e-f1d5-4f75-a310-507e242f8ff5"
+              },
+              "type": "Foreach"
+            },
+            "Y_a-t-il_des_relances": {
+              "actions": {
+                "Envoyer_la_relance": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "e37ad2e9-e095-42a0-aa04-0e29bca55135"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                    },
+                    "parameters": {
+                      "emailMessage/To": "@first(outputs('Lire_email')?['body/value'])?['ga_valeur']",
+                      "emailMessage/Subject": "Relance : demandes en attente de validation",
+                      "emailMessage/Body": "<p>Bonjour,</p><p>@{variables('nbRelances')} demande(s) attendent votre décision depuis plus de @{outputs('Delai')} jours :</p><ul>@{variables('listeDemandes')}</ul><p>Merci de les traiter dans l'application Atlas Procurement Hub.</p>",
+                      "emailMessage/Importance": "Normal"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Boucle": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "greater": [
+                  "@variables('nbRelances')",
+                  0
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "b7ff8117-4e2c-4b3f-9929-2c5eaa312ec3"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Initialiser_nbRelances": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4ea4f8ee-c3be-498d-ac14-13948216a3c5"
+          },
+          "type": "Scope"
+        },
+        "Catch": {
+          "actions": {
+            "Envoyer_un_e-mail_d_échec": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "091a7488-b6c2-445b-ab3d-c0e4832a851d"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                },
+                "parameters": {
+                  "emailMessage/To": "fida.ghourabi@etudiant-fst.utm.tn",
+                  "emailMessage/Subject": "ÉCHEC - Flux 3 Relance",
+                  "emailMessage/Body": "<p>Le flux de relance a échoué.</p><p>Identifiant d'exécution : @{workflow()?['run']?['name']}</p>",
+                  "emailMessage/Importance": "Normal"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Terminer": {
+              "runAfter": {
+                "Envoyer_un_e-mail_d_échec": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "770c80d2-d753-4e57-b6bc-f90c83095ec9"
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "Erreur",
+                  "message": "Une action du bloc Try a échoué"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "dc0b6371-3d06-4376-8f9b-33bc09b1ad62"
+          },
+          "type": "Scope"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

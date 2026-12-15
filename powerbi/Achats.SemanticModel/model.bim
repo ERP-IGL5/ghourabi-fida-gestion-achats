@@ -1,0 +1,1618 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Demande\",\"Ligne\",\"Article\",\"Fournisseur\",\"Commande\",\"Configuration\",\"Calendrier\",\"Mesures\",\"ModeDonnees\",\"DataverseUrl\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "fr-FR",
+    "cultures": [
+      {
+        "name": "fr-FR",
+        "linguisticMetadata": {
+          "content": {
+            "Entities": {
+              "article.code": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Article",
+                    "ConceptualProperty": "Code"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Code": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "article.designation": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Article",
+                    "ConceptualProperty": "Designation"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Désignation": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "article.prixestime": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Article",
+                    "ConceptualProperty": "PrixEstime"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Prix estimé": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "article.unite": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Article",
+                    "ConceptualProperty": "Unite"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Unité": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "calendrier.anneemois": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Calendrier",
+                    "ConceptualProperty": "AnneeMois"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Mois": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "commande.datecommande": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Commande",
+                    "ConceptualProperty": "DateCommande"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Date de commande": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "commande.datereception": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Commande",
+                    "ConceptualProperty": "DateReception"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Date de réception": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "commande.numerocommande": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Commande",
+                    "ConceptualProperty": "NumeroCommande"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "N° commande": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "commande.statutcommande": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Commande",
+                    "ConceptualProperty": "StatutCommande"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Statut": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "demande.datedecision": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Demande",
+                    "ConceptualProperty": "DateDecision"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Décidée le": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "demande.datedemande": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Demande",
+                    "ConceptualProperty": "DateDemande"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Date de demande": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "demande.datesoumission": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Demande",
+                    "ConceptualProperty": "DateSoumission"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Soumise le": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "demande.demandeur": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Demande",
+                    "ConceptualProperty": "Demandeur"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Demandeur": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "demande.departement": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Demande",
+                    "ConceptualProperty": "Departement"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Département": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "demande.montanttotal": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Demande",
+                    "ConceptualProperty": "MontantTotal"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Montant": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "demande.motifdecision": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Demande",
+                    "ConceptualProperty": "MotifDecision"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "Motif du refus": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              },
+              "demande.numero": {
+                "Definition": {
+                  "Binding": {
+                    "ConceptualEntity": "Demande",
+                    "ConceptualProperty": "Numero"
+                  }
+                },
+                "State": "Generated",
+                "Terms": [
+                  {
+                    "N° demande": {
+                      "Source": {
+                        "Agent": "PowerBI.VisualColumnRename",
+                        "Type": "External"
+                      },
+                      "State": "Suggested",
+                      "Weight": 0.9
+                    }
+                  }
+                ]
+              }
+            },
+            "Language": "en-US",
+            "Version": "2.0.0"
+          },
+          "contentType": "json"
+        }
+      }
+    ],
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "ModeDonnees",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "description": "Test = jeu de données intégré ; Dataverse = données réelles de l'environnement",
+        "expression": "\"Dataverse\" meta [IsParameterQuery=true, List={\"Test\", \"Dataverse\"}, DefaultValue=\"Test\", Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "db336cf1-7078-4452-bbe3-1b912048504e"
+      },
+      {
+        "name": "DataverseUrl",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "description": "URL de l'environnement Dataverse (ex. https://org1234abcd.crm4.dynamics.com ; avec ou sans https://)",
+        "expression": "\"org6e9e8ad1.crm4.dynamics.com/\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "5e92b12f-9e10-4647-b9b4-51b76435e87b"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Ligne_DemandeId__Demande_DemandeId",
+        "fromColumn": "DemandeId",
+        "fromTable": "Ligne",
+        "toColumn": "DemandeId",
+        "toTable": "Demande"
+      },
+      {
+        "name": "Ligne_ArticleId__Article_ArticleId",
+        "fromColumn": "ArticleId",
+        "fromTable": "Ligne",
+        "toColumn": "ArticleId",
+        "toTable": "Article"
+      },
+      {
+        "name": "Commande_DemandeId__Demande_DemandeId",
+        "fromColumn": "DemandeId",
+        "fromTable": "Commande",
+        "toColumn": "DemandeId",
+        "toTable": "Demande"
+      },
+      {
+        "name": "Commande_FournisseurId__Fournisseur_FournisseurId",
+        "fromColumn": "FournisseurId",
+        "fromTable": "Commande",
+        "toColumn": "FournisseurId",
+        "toTable": "Fournisseur"
+      },
+      {
+        "name": "Demande_DateDemande__Calendrier_Date",
+        "fromColumn": "DateDemande",
+        "fromTable": "Demande",
+        "toColumn": "Date",
+        "toTable": "Calendrier"
+      }
+    ],
+    "roles": [
+      {
+        "name": "Employe",
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "be12320b2db44679b49554a1ab142aa9"
+          }
+        ],
+        "description": "Un employé ne voit que ses propres demandes",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "Demande",
+            "filterExpression": "Demande[Demandeur] = USERPRINCIPALNAME()"
+          }
+        ]
+      },
+      {
+        "name": "Responsable",
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "ef7de75579854c1a9d6f5e2a9cb34b71"
+          }
+        ],
+        "description": "Accès à toutes les données (lecture)",
+        "modelPermission": "read"
+      },
+      {
+        "name": "Acheteur",
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "de08745b759e4087a0a1f0a3487617d2"
+          }
+        ],
+        "description": "Accès à toutes les données (lecture)",
+        "modelPermission": "read"
+      }
+    ],
+    "sourceQueryCulture": "fr-FR",
+    "tables": [
+      {
+        "name": "Demande",
+        "columns": [
+          {
+            "name": "DemandeId",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "f813c3ca-eea1-4ca8-a0fa-73a5d52c646e",
+            "sourceColumn": "DemandeId",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Numero",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "c80ed8e5-feb0-4ba6-ae0e-d875a1085f70",
+            "sourceColumn": "Numero",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Demandeur",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "ff5f534a-d704-4233-b7b1-5fdd1fac5011",
+            "sourceColumn": "Demandeur",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Departement",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "ba901ec3-57ba-4046-a45b-5ce5de75c8f4",
+            "sortByColumn": "DepartementOrdre",
+            "sourceColumn": "Departement",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DepartementOrdre",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "2568eaae-64ce-4370-a84c-a532652b64ca",
+            "sourceColumn": "DepartementOrdre",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Statut",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "d64f8d9d-2f66-4396-bc85-90e6b9f25796",
+            "sortByColumn": "StatutOrdre",
+            "sourceColumn": "Statut",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StatutOrdre",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "27c290de-a72a-46ed-a3d8-d3714053bd72",
+            "sourceColumn": "StatutOrdre",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DateDemande",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/MM/yyyy",
+            "lineageTag": "67bf05ed-1ebc-4171-8e22-8cc520f38d5d",
+            "sourceColumn": "DateDemande",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DateSoumission",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/MM/yyyy HH:mm",
+            "lineageTag": "fa61814d-37e8-4903-b90a-67bf4665551c",
+            "sourceColumn": "DateSoumission",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DateDecision",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/MM/yyyy HH:mm",
+            "lineageTag": "a112b427-8fda-479b-b950-8fd26816433c",
+            "sourceColumn": "DateDecision",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MontantTotal",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,0.000\" DT\"",
+            "lineageTag": "9172d158-f755-4908-b896-3c8c23eb244c",
+            "sourceColumn": "MontantTotal",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MotifDecision",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "46561474-1e20-41e1-aa27-b4264222fed2",
+            "sourceColumn": "MotifDecision",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DelaiDecisionJours",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "0.0\" j\"",
+            "lineageTag": "c20ac4c1-f37b-4ae4-b67b-16168b6aadb2",
+            "sourceColumn": "DelaiDecisionJours",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "174fd9b9-dec7-4cb1-bfbc-3247eece597d",
+        "partitions": [
+          {
+            "name": "Demande",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "  // Source : Dataverse (API web OData) ou jeu de test intégré, selon le paramètre ModeDonnees",
+                "  Base = \"https://\" & Text.Replace(Text.Replace(Text.Replace(Text.Trim(DataverseUrl), \"https://\", \"\"), \"http://\", \"\"), \"/\", \"\"),",
+                "  Brut = if ModeDonnees = \"Dataverse\" then Table.RenameColumns(Table.RemoveColumns(Table.SelectRows(OData.Feed(Base & \"/api/data/v9.2/ga_demandedachats\", null, [Implementation = \"2.0\"]), each [statecode] = 0), {\"ga_demande\", \"ga_article\", \"ga_fournisseur\"}, MissingField.Ignore), {{\"_ga_demande_value\", \"ga_demande\"}, {\"_ga_article_value\", \"ga_article\"}, {\"_ga_fournisseur_value\", \"ga_fournisseur\"}}, MissingField.Ignore)",
+                "    else #table(type table [ga_demandedachatid = text, ga_numero = text, ga_demandeur = nullable text, ga_departement = nullable number, ga_datededemande = nullable datetime, ga_statut = nullable number, ga_montanttotal = nullable number, ga_datedesoumission = nullable datetime, ga_motifdedecision = nullable text, ga_datededecision = nullable datetime, statecode = number], {",
+                "      {\"92094f56-2c42-5a31-8b2e-07057bc7f7b0\", \"DA-0001\", \"employe.production@atlas-mobilier.example\", 122660000, #datetime(2026,12,12,0,0,0), 122660000, 689.0, null, null, null, 0},",
+                "      {\"31be5906-377a-5e8b-9132-65ca1e7dc065\", \"DA-0002\", \"employe.maintenance@atlas-mobilier.example\", 122660001, #datetime(2026,12,9,0,0,0), 122660001, 200.0, #datetime(2026,12,10,9,30,0), null, null, 0},",
+                "      {\"ce074269-01e6-54d7-bea0-2836cc6b0d39\", \"DA-0003\", \"employe.admin@atlas-mobilier.example\", 122660002, #datetime(2026,12,7,0,0,0), 122660002, 355.0, #datetime(2026,12,8,10,15,0), null, #datetime(2026,12,10,14,0,0), 0},",
+                "      {\"a40d3750-334f-5463-ad25-53971df35b35\", \"DA-0004\", \"employe.commercial@atlas-mobilier.example\", 122660003, #datetime(2026,12,3,0,0,0), 122660003, 196.0, #datetime(2026,12,3,11,0,0), \"Budget du trimestre dépassé\", #datetime(2026,12,5,9,45,0), 0},",
+                "      {\"6199131b-bf1f-5a65-bb4a-40bb92e14189\", \"DA-0005\", \"employe.production@atlas-mobilier.example\", 122660000, #datetime(2026,11,24,0,0,0), 122660004, 454.0, #datetime(2026,11,25,8,40,0), null, #datetime(2026,11,27,15,20,0), 0},",
+                "      {\"1761b679-2d0c-528a-bf53-940ccb7004b5\", \"DA-0006\", \"employe.maintenance@atlas-mobilier.example\", 122660001, #datetime(2026,11,18,0,0,0), 122660005, 46.0, #datetime(2026,11,19,9,5,0), null, #datetime(2026,11,20,16,10,0), 0}",
+                "    }),",
+                "  Cols = Table.SelectColumns(Brut, {\"ga_demandedachatid\", \"ga_numero\", \"ga_demandeur\", \"ga_departement\", \"ga_datededemande\", \"ga_statut\", \"ga_montanttotal\", \"ga_datedesoumission\", \"ga_motifdedecision\", \"ga_datededecision\", \"statecode\"}, MissingField.UseNull),",
+                "  Departements = {\"Production\", \"Maintenance\", \"Administration\", \"Commercial\"},",
+                "  Statuts = {\"Brouillon\", \"En attente\", \"Approuvée\", \"Refusée\", \"Commandée\", \"Reçue\"},",
+                "  S1 = Table.AddColumn(Cols, \"DemandeId\", each Text.Lower(Text.From([ga_demandedachatid])), type text),",
+                "  S2 = Table.AddColumn(S1, \"Numero\", each [ga_numero], type text),",
+                "  S3 = Table.AddColumn(S2, \"Demandeur\", each [ga_demandeur], type text),",
+                "  S4 = Table.AddColumn(S3, \"Departement\", each try Departements{[ga_departement] - 122660000} otherwise null, type text),",
+                "  S5 = Table.AddColumn(S4, \"DepartementOrdre\", each try [ga_departement] - 122660000 + 1 otherwise null, Int64.Type),",
+                "  S6 = Table.AddColumn(S5, \"Statut\", each try Statuts{[ga_statut] - 122660000} otherwise null, type text),",
+                "  S7 = Table.AddColumn(S6, \"StatutOrdre\", each try [ga_statut] - 122660000 + 1 otherwise null, Int64.Type),",
+                "  S8 = Table.AddColumn(S7, \"DateDemande\", each let v = [ga_datededemande] in if v = null then null else Date.From(v), type nullable date),",
+                "  S9 = Table.AddColumn(S8, \"DateSoumission\", each let v = [ga_datedesoumission] in if v = null then null else DateTime.From(v), type nullable datetime),",
+                " S10 = Table.AddColumn(S9, \"DateDecision\", each let v = [ga_datededecision] in if v = null then null else DateTime.From(v), type nullable datetime),",
+                " S11 = Table.AddColumn(S10, \"MontantTotal\", each if [ga_montanttotal] = null then 0 else Number.From([ga_montanttotal]), type number),",
+                " S12 = Table.AddColumn(S11, \"MotifDecision\", each [ga_motifdedecision], type text),",
+                " S13 = Table.AddColumn(S12, \"DelaiDecisionJours\", each if [ga_datedesoumission] <> null and [ga_datededecision] <> null then Duration.TotalDays(DateTime.From([ga_datededecision]) - DateTime.From([ga_datedesoumission])) else null, type nullable number),",
+                " Final = Table.SelectColumns(S13, {\"DemandeId\",\"Numero\",\"Demandeur\",\"Departement\",\"DepartementOrdre\",\"Statut\",\"StatutOrdre\",\"DateDemande\",\"DateSoumission\",\"DateDecision\",\"MontantTotal\",\"MotifDecision\",\"DelaiDecisionJours\"})",
+                "in",
+                "  Final"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Ligne",
+        "columns": [
+          {
+            "name": "LigneId",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "a372bf8a-2458-4502-bc56-79c031f4e6de",
+            "sourceColumn": "LigneId",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DemandeId",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "13209eaa-c696-4968-b7b2-f486ee77d56e",
+            "sourceColumn": "DemandeId",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ArticleId",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "a4184d69-d5f9-446e-a0af-b521d19fb6e8",
+            "sourceColumn": "ArticleId",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quantite",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "2044094d-a834-4602-9dc6-93836ff25f9a",
+            "sourceColumn": "Quantite",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PrixUnitaire",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,0.000\" DT\"",
+            "lineageTag": "1d8b0a52-53c4-40b5-97d3-cd0b56f80391",
+            "sourceColumn": "PrixUnitaire",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MontantLigne",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,0.000\" DT\"",
+            "lineageTag": "8f6df2eb-8eb1-4245-818e-31bee8c2e9c9",
+            "sourceColumn": "MontantLigne",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "d3947222-63e2-4f60-8ccc-32c2cfcbcd12",
+        "partitions": [
+          {
+            "name": "Ligne",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "  // Source : Dataverse (API web OData) ou jeu de test intégré, selon le paramètre ModeDonnees",
+                "  Base = \"https://\" & Text.Replace(Text.Replace(Text.Replace(Text.Trim(DataverseUrl), \"https://\", \"\"), \"http://\", \"\"), \"/\", \"\"),",
+                "  Brut = if ModeDonnees = \"Dataverse\" then Table.RenameColumns(Table.RemoveColumns(Table.SelectRows(OData.Feed(Base & \"/api/data/v9.2/ga_lignededemandes\", null, [Implementation = \"2.0\"]), each [statecode] = 0), {\"ga_demande\", \"ga_article\", \"ga_fournisseur\"}, MissingField.Ignore), {{\"_ga_demande_value\", \"ga_demande\"}, {\"_ga_article_value\", \"ga_article\"}, {\"_ga_fournisseur_value\", \"ga_fournisseur\"}}, MissingField.Ignore)",
+                "    else #table(type table [ga_lignededemandeid = text, ga_demande = text, ga_article = text, ga_quantite = nullable number, ga_prixunitaire = nullable number, ga_montantdeligne = nullable number, statecode = number], {",
+                "      {\"1e134bc7-ad35-5d35-a4b0-19ec3f5dd4d5\", \"92094f56-2c42-5a31-8b2e-07057bc7f7b0\", \"c7d68884-6cbf-5d40-b6aa-207ebe2cbe69\", 10, 62.5, 625.0, 0},",
+                "      {\"41b835f6-1fd1-5ca7-830b-4ccc7d13471f\", \"92094f56-2c42-5a31-8b2e-07057bc7f7b0\", \"a6b9c303-ded5-5ff0-a181-53996d3e4486\", 5, 12.8, 64.0, 0},",
+                "      {\"2f28ca40-5a26-5408-9ec9-332c4be07d7a\", \"31be5906-377a-5e8b-9132-65ca1e7dc065\", \"17ac2509-e015-5b99-8fe8-66b4a8928b4b\", 2, 46.0, 92.0, 0},",
+                "      {\"e3ec3866-c71a-5467-aa52-9cff8cb46dd0\", \"31be5906-377a-5e8b-9132-65ca1e7dc065\", \"98aa1b15-827f-5dfd-86e0-c26acb9e107f\", 6, 18.0, 108.0, 0},",
+                "      {\"f63e9c80-3bbb-5f16-b670-cdb0b6c23dac\", \"ce074269-01e6-54d7-bea0-2836cc6b0d39\", \"82d8218e-b875-568f-9b24-c32c70538f7e\", 20, 9.5, 190.0, 0},",
+                "      {\"f6fd670e-fed2-5383-b570-6184e8b3ae9d\", \"ce074269-01e6-54d7-bea0-2836cc6b0d39\", \"b0c4faab-f1b9-5228-a443-64f2efa884f1\", 3, 55.0, 165.0, 0},",
+                "      {\"9ae18ff0-a6f1-59d3-8887-5656ae2c783a\", \"a40d3750-334f-5463-ad25-53971df35b35\", \"fb78cfe1-d427-5683-963c-401214ece254\", 8, 24.5, 196.0, 0},",
+                "      {\"200de064-ac47-51b2-824b-6091f5bf667d\", \"6199131b-bf1f-5a65-bb4a-40bb92e14189\", \"72357066-df86-5f7c-9003-0c7a49b9d615\", 4, 85.0, 340.0, 0},",
+                "      {\"c5ac3c96-2ec8-5107-b67b-2fbe009b6dcd\", \"6199131b-bf1f-5a65-bb4a-40bb92e14189\", \"4b157a04-b410-5a93-9ae3-5d0c6d0e90d9\", 3, 38.0, 114.0, 0},",
+                "      {\"7b4d099f-d55c-5b01-811a-7154a090aa7e\", \"1761b679-2d0c-528a-bf53-940ccb7004b5\", \"17ac2509-e015-5b99-8fe8-66b4a8928b4b\", 1, 46.0, 46.0, 0}",
+                "    }),",
+                "  Cols = Table.SelectColumns(Brut, {\"ga_lignededemandeid\", \"ga_demande\", \"ga_article\", \"ga_quantite\", \"ga_prixunitaire\", \"ga_montantdeligne\", \"statecode\"}, MissingField.UseNull),",
+                "  S1 = Table.AddColumn(Cols, \"LigneId\", each Text.Lower(Text.From([ga_lignededemandeid])), type text),",
+                "  S2 = Table.AddColumn(S1, \"DemandeId\", each if [ga_demande] = null then null else Text.Lower(Text.From([ga_demande])), type text),",
+                "  S3 = Table.AddColumn(S2, \"ArticleId\", each if [ga_article] = null then null else Text.Lower(Text.From([ga_article])), type text),",
+                "  S4 = Table.AddColumn(S3, \"Quantite\", each if [ga_quantite] = null then 0 else Number.From([ga_quantite]), Int64.Type),",
+                "  S5 = Table.AddColumn(S4, \"PrixUnitaire\", each if [ga_prixunitaire] = null then 0 else Number.From([ga_prixunitaire]), type number),",
+                "  S6 = Table.AddColumn(S5, \"MontantLigne\", each if [ga_montantdeligne] <> null then Number.From([ga_montantdeligne]) else (if [ga_quantite] = null then 0 else Number.From([ga_quantite])) * (if [ga_prixunitaire] = null then 0 else Number.From([ga_prixunitaire])), type number),",
+                " Final = Table.SelectColumns(S6, {\"LigneId\",\"DemandeId\",\"ArticleId\",\"Quantite\",\"PrixUnitaire\",\"MontantLigne\"})",
+                "in",
+                "  Final"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Article",
+        "columns": [
+          {
+            "name": "ArticleId",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "629ff4a9-27ad-445d-9905-ebb626b6009d",
+            "sourceColumn": "ArticleId",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Code",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "09443f9a-10da-4a62-9cfb-e516756854fe",
+            "sourceColumn": "Code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Designation",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "7747c9e9-2850-446b-8442-915d273bdcf2",
+            "sourceColumn": "Designation",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PrixEstime",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "#,0.000\" DT\"",
+            "lineageTag": "f0fe00b6-5bba-44c3-b2fc-552a58c523b5",
+            "sourceColumn": "PrixEstime",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Unite",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "96f2efa6-68de-47f7-bdb8-34cc43ff1b3c",
+            "sourceColumn": "Unite",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "3fbd8ed7-12a7-42d7-b113-bdb417c6b454",
+        "partitions": [
+          {
+            "name": "Article",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "  // Source : Dataverse (API web OData) ou jeu de test intégré, selon le paramètre ModeDonnees",
+                "  Base = \"https://\" & Text.Replace(Text.Replace(Text.Replace(Text.Trim(DataverseUrl), \"https://\", \"\"), \"http://\", \"\"), \"/\", \"\"),",
+                "  Brut = if ModeDonnees = \"Dataverse\" then Table.RenameColumns(Table.RemoveColumns(Table.SelectRows(OData.Feed(Base & \"/api/data/v9.2/ga_articles\", null, [Implementation = \"2.0\"]), each [statecode] = 0), {\"ga_demande\", \"ga_article\", \"ga_fournisseur\"}, MissingField.Ignore), {{\"_ga_demande_value\", \"ga_demande\"}, {\"_ga_article_value\", \"ga_article\"}, {\"_ga_fournisseur_value\", \"ga_fournisseur\"}}, MissingField.Ignore)",
+                "    else #table(type table [ga_articleid = text, ga_codearticle = nullable text, ga_designation = nullable text, ga_prixunitaireestime = nullable number, ga_unitedemesure = nullable number, statecode = number], {",
+                "      {\"72357066-df86-5f7c-9003-0c7a49b9d615\", \"ART-001\", \"Planche de chêne 2 m\", 85.0, 122660000, 0},",
+                "      {\"c7d68884-6cbf-5d40-b6aa-207ebe2cbe69\", \"ART-002\", \"Panneau MDF 18 mm\", 62.5, 122660000, 0},",
+                "      {\"a6b9c303-ded5-5ff0-a181-53996d3e4486\", \"ART-003\", \"Boîte de vis 4x40 (200 pièces)\", 12.8, 122660000, 0},",
+                "      {\"4b157a04-b410-5a93-9ae3-5d0c6d0e90d9\", \"ART-004\", \"Bidon de colle à bois 5 L\", 38.0, 122660000, 0},",
+                "      {\"fb78cfe1-d427-5683-963c-401214ece254\", \"ART-005\", \"Peinture blanche mate\", 24.5, 122660001, 0},",
+                "      {\"98aa1b15-827f-5dfd-86e0-c26acb9e107f\", \"ART-006\", \"Huile de machine\", 18.0, 122660001, 0},",
+                "      {\"17ac2509-e015-5b99-8fe8-66b4a8928b4b\", \"ART-007\", \"Courroie de transmission\", 46.0, 122660000, 0},",
+                "      {\"82d8218e-b875-568f-9b24-c32c70538f7e\", \"ART-008\", \"Ramette de papier A4 (500 feuilles)\", 9.5, 122660000, 0},",
+                "      {\"b0c4faab-f1b9-5228-a443-64f2efa884f1\", \"ART-009\", \"Cartouche d'encre noire\", 55.0, 122660000, 0},",
+                "      {\"dca7f5e0-29c6-59b0-81ca-8274d0e94d05\", \"ART-010\", \"Câble réseau Ethernet\", 1.8, 122660002, 0}",
+                "    }),",
+                "  Cols = Table.SelectColumns(Brut, {\"ga_articleid\", \"ga_codearticle\", \"ga_designation\", \"ga_prixunitaireestime\", \"ga_unitedemesure\", \"statecode\"}, MissingField.UseNull),",
+                "  Unites = {\"Pièce\", \"Litre\", \"Mètre\"},",
+                "  S1 = Table.AddColumn(Cols, \"ArticleId\", each Text.Lower(Text.From([ga_articleid])), type text),",
+                "  S2 = Table.AddColumn(S1, \"Code\", each [ga_codearticle], type text),",
+                "  S3 = Table.AddColumn(S2, \"Designation\", each [ga_designation], type text),",
+                "  S4 = Table.AddColumn(S3, \"PrixEstime\", each if [ga_prixunitaireestime] = null then 0 else Number.From([ga_prixunitaireestime]), type number),",
+                "  S5 = Table.AddColumn(S4, \"Unite\", each try Unites{[ga_unitedemesure] - 122660000} otherwise null, type text),",
+                " Final = Table.SelectColumns(S5, {\"ArticleId\",\"Code\",\"Designation\",\"PrixEstime\",\"Unite\"})",
+                "in",
+                "  Final"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Fournisseur",
+        "columns": [
+          {
+            "name": "FournisseurId",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "c5bbe939-efcc-4383-b366-40e5189a7532",
+            "sourceColumn": "FournisseurId",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Fournisseur",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "faa6a11d-fb6f-45f4-ae88-a3d9d1cb0789",
+            "sourceColumn": "Fournisseur",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Email",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "5b4d0de8-1b8c-42ff-8d69-3b766f83951a",
+            "sourceColumn": "Email",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Telephone",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "ed580027-2919-45cb-92e4-2b581c71dc11",
+            "sourceColumn": "Telephone",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ville",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "22ccf071-fcf9-4be0-82e0-e2bba42a523f",
+            "sourceColumn": "Ville",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "b13ed559-f0f8-42bc-8496-abf466e828b8",
+        "partitions": [
+          {
+            "name": "Fournisseur",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "  // Source : Dataverse (API web OData) ou jeu de test intégré, selon le paramètre ModeDonnees",
+                "  Base = \"https://\" & Text.Replace(Text.Replace(Text.Replace(Text.Trim(DataverseUrl), \"https://\", \"\"), \"http://\", \"\"), \"/\", \"\"),",
+                "  Brut = if ModeDonnees = \"Dataverse\" then Table.RenameColumns(Table.RemoveColumns(Table.SelectRows(OData.Feed(Base & \"/api/data/v9.2/ga_fournisseurs\", null, [Implementation = \"2.0\"]), each [statecode] = 0), {\"ga_demande\", \"ga_article\", \"ga_fournisseur\"}, MissingField.Ignore), {{\"_ga_demande_value\", \"ga_demande\"}, {\"_ga_article_value\", \"ga_article\"}, {\"_ga_fournisseur_value\", \"ga_fournisseur\"}}, MissingField.Ignore)",
+                "    else #table(type table [ga_fournisseurid = text, ga_nomdufournisseur = nullable text, ga_adresseemail = nullable text, ga_numerodetelephone = nullable text, ga_ville = nullable text, statecode = number], {",
+                "      {\"f8a15c36-a593-5a47-9515-450b2281fb2b\", \"Tunis Bois SARL\", \"contact@tunisbois.example\", \"71 000 001\", \"Tunis\", 0},",
+                "      {\"d9e2f334-e26d-5aeb-9d54-840ce32a1ce4\", \"Sfax Quincaillerie\", \"ventes@sfaxquinc.example\", \"74 000 002\", \"Sfax\", 0},",
+                "      {\"6d51281a-0b66-530b-89bb-560e992b57f7\", \"Sousse Peintures\", \"info@soussepeintures.example\", \"73 000 003\", \"Sousse\", 0},",
+                "      {\"8fcbc764-6304-54d0-b79e-56a68074c32a\", \"Bureautique Plus\", \"commandes@bureautiqueplus.example\", \"71 000 004\", \"Ariana\", 0},",
+                "      {\"3960b651-a2c7-5ea1-ae3a-31825d7c5271\", \"Méca Pièces Tunisie\", \"achats@mecapieces.example\", \"71 000 005\", \"Ben Arous\", 0}",
+                "    }),",
+                "  Cols = Table.SelectColumns(Brut, {\"ga_fournisseurid\", \"ga_nomdufournisseur\", \"ga_adresseemail\", \"ga_numerodetelephone\", \"ga_ville\", \"statecode\"}, MissingField.UseNull),",
+                "  S1 = Table.AddColumn(Cols, \"FournisseurId\", each Text.Lower(Text.From([ga_fournisseurid])), type text),",
+                "  S2 = Table.AddColumn(S1, \"Fournisseur\", each [ga_nomdufournisseur], type text),",
+                "  S3 = Table.AddColumn(S2, \"Email\", each [ga_adresseemail], type text),",
+                "  S4 = Table.AddColumn(S3, \"Telephone\", each [ga_numerodetelephone], type text),",
+                "  S5 = Table.AddColumn(S4, \"Ville\", each [ga_ville], type text),",
+                " Final = Table.SelectColumns(S5, {\"FournisseurId\",\"Fournisseur\",\"Email\",\"Telephone\",\"Ville\"})",
+                "in",
+                "  Final"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Commande",
+        "columns": [
+          {
+            "name": "CommandeId",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "0ee622bc-0d1c-4765-9123-77222e97142f",
+            "sourceColumn": "CommandeId",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NumeroCommande",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "7e13d324-9fb8-4ada-aabd-3de9d106d34c",
+            "sourceColumn": "NumeroCommande",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DemandeId",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "31d1bf69-bc0f-4ba8-9e6d-6adc1c7f844e",
+            "sourceColumn": "DemandeId",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "FournisseurId",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "30024808-37a5-4e4a-9d6a-ded6c75e18b6",
+            "sourceColumn": "FournisseurId",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DateCommande",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/MM/yyyy",
+            "lineageTag": "346e07ae-20c3-40fb-b387-c5c7a0eb800f",
+            "sourceColumn": "DateCommande",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DateReception",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/MM/yyyy",
+            "lineageTag": "808beb62-49c1-4396-9bb6-44ca56695146",
+            "sourceColumn": "DateReception",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StatutCommande",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "65923334-da99-4e79-9c95-df96079aa476",
+            "sourceColumn": "StatutCommande",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DelaiLivraisonJours",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "double",
+            "formatString": "0.0\" j\"",
+            "lineageTag": "be46e279-347d-4de7-afcc-a293723a33e1",
+            "sourceColumn": "DelaiLivraisonJours",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "8c4ba019-63fc-4fcc-af22-905648743f13",
+        "partitions": [
+          {
+            "name": "Commande",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "  // Source : Dataverse (API web OData) ou jeu de test intégré, selon le paramètre ModeDonnees",
+                "  Base = \"https://\" & Text.Replace(Text.Replace(Text.Replace(Text.Trim(DataverseUrl), \"https://\", \"\"), \"http://\", \"\"), \"/\", \"\"),",
+                "  Brut = if ModeDonnees = \"Dataverse\" then Table.RenameColumns(Table.RemoveColumns(Table.SelectRows(OData.Feed(Base & \"/api/data/v9.2/ga_commandedachats\", null, [Implementation = \"2.0\"]), each [statecode] = 0), {\"ga_demande\", \"ga_article\", \"ga_fournisseur\"}, MissingField.Ignore), {{\"_ga_demande_value\", \"ga_demande\"}, {\"_ga_article_value\", \"ga_article\"}, {\"_ga_fournisseur_value\", \"ga_fournisseur\"}}, MissingField.Ignore)",
+                "    else #table(type table [ga_commandedachatid = text, ga_numero = nullable text, ga_demande = nullable text, ga_fournisseur = nullable text, ga_datedecommande = nullable datetime, ga_datedereception = nullable datetime, ga_statut = nullable number, statecode = number], {",
+                "      {\"2a99bf91-1c87-574c-8cb5-a935e7f79310\", \"CA-0001\", \"6199131b-bf1f-5a65-bb4a-40bb92e14189\", \"f8a15c36-a593-5a47-9515-450b2281fb2b\", #datetime(2026,12,2,0,0,0), null, 122660000, 0},",
+                "      {\"d7b67d6f-9e56-5da7-976a-97788948922f\", \"CA-0002\", \"1761b679-2d0c-528a-bf53-940ccb7004b5\", \"3960b651-a2c7-5ea1-ae3a-31825d7c5271\", #datetime(2026,11,25,0,0,0), #datetime(2026,11,30,0,0,0), 122660001, 0}",
+                "    }),",
+                "  Cols = Table.SelectColumns(Brut, {\"ga_commandedachatid\", \"ga_numero\", \"ga_demande\", \"ga_fournisseur\", \"ga_datedecommande\", \"ga_datedereception\", \"ga_statut\", \"statecode\"}, MissingField.UseNull),",
+                "  StatutsCmd = {\"Commandée\", \"Reçue\"},",
+                "  S1 = Table.AddColumn(Cols, \"CommandeId\", each Text.Lower(Text.From([ga_commandedachatid])), type text),",
+                "  S2 = Table.AddColumn(S1, \"NumeroCommande\", each [ga_numero], type text),",
+                "  S3 = Table.AddColumn(S2, \"DemandeId\", each if [ga_demande] = null then null else Text.Lower(Text.From([ga_demande])), type text),",
+                "  S4 = Table.AddColumn(S3, \"FournisseurId\", each if [ga_fournisseur] = null then null else Text.Lower(Text.From([ga_fournisseur])), type text),",
+                "  S5 = Table.AddColumn(S4, \"DateCommande\", each let v = [ga_datedecommande] in if v = null then null else Date.From(v), type nullable date),",
+                "  S6 = Table.AddColumn(S5, \"DateReception\", each let v = [ga_datedereception] in if v = null then null else Date.From(v), type nullable date),",
+                "  S7 = Table.AddColumn(S6, \"StatutCommande\", each try StatutsCmd{[ga_statut] - 122660000} otherwise null, type text),",
+                "  S8 = Table.AddColumn(S7, \"DelaiLivraisonJours\", each if [ga_datedecommande] <> null and [ga_datedereception] <> null then Duration.TotalDays(Date.From([ga_datedereception]) - Date.From([ga_datedecommande])) else null, type nullable number),",
+                " Final = Table.SelectColumns(S8, {\"CommandeId\",\"NumeroCommande\",\"DemandeId\",\"FournisseurId\",\"DateCommande\",\"DateReception\",\"StatutCommande\",\"DelaiLivraisonJours\"})",
+                "in",
+                "  Final"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Configuration",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Parametre",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "2b3734b2-9353-40e4-af6d-e927de680d4c",
+            "sourceColumn": "Parametre",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Valeur",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "719015bc-7613-42b7-aa5c-0f8eb7118a92",
+            "sourceColumn": "Valeur",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "a208b906-50d1-4d36-9d2f-28ccb4e06164",
+        "partitions": [
+          {
+            "name": "Configuration",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "  // Source : Dataverse (API web OData) ou jeu de test intégré, selon le paramètre ModeDonnees",
+                "  Base = \"https://\" & Text.Replace(Text.Replace(Text.Replace(Text.Trim(DataverseUrl), \"https://\", \"\"), \"http://\", \"\"), \"/\", \"\"),",
+                "  Brut = if ModeDonnees = \"Dataverse\" then Table.RenameColumns(Table.RemoveColumns(Table.SelectRows(OData.Feed(Base & \"/api/data/v9.2/ga_configurations\", null, [Implementation = \"2.0\"]), each [statecode] = 0), {\"ga_demande\", \"ga_article\", \"ga_fournisseur\"}, MissingField.Ignore), {{\"_ga_demande_value\", \"ga_demande\"}, {\"_ga_article_value\", \"ga_article\"}, {\"_ga_fournisseur_value\", \"ga_fournisseur\"}}, MissingField.Ignore)",
+                "    else #table(type table [ga_nomduparametre = nullable text, ga_valeur = nullable text, statecode = number], {",
+                "      {\"Délai de relance (jours)\", \"3\", 0},",
+                "      {\"E-mail du responsable\", \"responsable.production@atlas-mobilier.example\", 0},",
+                "      {\"E-mail de l'acheteur\", \"acheteur@atlas-mobilier.example\", 0}",
+                "    }),",
+                "  Cols = Table.SelectColumns(Brut, {\"ga_nomduparametre\", \"ga_valeur\", \"statecode\"}, MissingField.UseNull),",
+                "  S1 = Table.AddColumn(Cols, \"Parametre\", each [ga_nomduparametre], type text),",
+                "  S2 = Table.AddColumn(S1, \"Valeur\", each [ga_valeur], type text),",
+                " Final = Table.SelectColumns(S2, {\"Parametre\",\"Valeur\"})",
+                "in",
+                "  Final"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Calendrier",
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/MM/yyyy",
+            "isKey": true,
+            "lineageTag": "bfe7c337-0791-496b-8a68-a8576e9632ab",
+            "sourceColumn": "Date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Annee",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "1f62c849-8bc6-44f5-8dca-afa4bbd14fbb",
+            "sourceColumn": "Annee",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MoisNum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "66f13e21-5120-4b42-b8d1-1d915e898dc7",
+            "sourceColumn": "MoisNum",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Mois",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "dfcbbb79-3b79-43d0-af1d-19d92347478c",
+            "sortByColumn": "MoisNum",
+            "sourceColumn": "Mois",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AnneeMois",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "aecc5b0a-cfce-4312-be2f-ff7d3c6eacb9",
+            "sourceColumn": "AnneeMois",
+            "summarizeBy": "none"
+          }
+        ],
+        "dataCategory": "Time",
+        "lineageTag": "1ba61d2d-3f45-43d0-8d86-7b3356ab3c6d",
+        "partitions": [
+          {
+            "name": "Calendrier",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "  Debut = #date(2026, 1, 1),",
+                "  Fin = #date(2027, 12, 31),",
+                "  Dates = List.Dates(Debut, Duration.Days(Fin - Debut) + 1, #duration(1, 0, 0, 0)),",
+                "  T0 = Table.FromList(Dates, Splitter.SplitByNothing(), {\"Date\"}, null, ExtraValues.Error),",
+                "  T1 = Table.TransformColumnTypes(T0, {{\"Date\", type date}}),",
+                "  NomsMois = {\"janv.\", \"févr.\", \"mars\", \"avr.\", \"mai\", \"juin\", \"juil.\", \"août\", \"sept.\", \"oct.\", \"nov.\", \"déc.\"},",
+                "  T2 = Table.AddColumn(T1, \"Annee\", each Date.Year([Date]), Int64.Type),",
+                "  T3 = Table.AddColumn(T2, \"MoisNum\", each Date.Month([Date]), Int64.Type),",
+                "  T4 = Table.AddColumn(T3, \"Mois\", each NomsMois{Date.Month([Date]) - 1}, type text),",
+                "  T5 = Table.AddColumn(T4, \"AnneeMois\", each Text.From(Date.Year([Date])) & \"-\" & Text.PadStart(Text.From(Date.Month([Date])), 2, \"0\"), type text)",
+                "in",
+                "  T5"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Mesures",
+        "columns": [
+          {
+            "name": "Colonne",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "d381197c-8db4-428b-8d34-5966a7ebaf0e",
+            "sourceColumn": "Colonne",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "70290516-2986-4c30-8fe5-0cd77f7b7297",
+        "measures": [
+          {
+            "name": "Nb demandes",
+            "description": "Nombre de demandes d'achat",
+            "displayFolder": "1 - Demandes",
+            "expression": "COUNTROWS(Demande)",
+            "formatString": "#,0",
+            "lineageTag": "4531a03a-f609-40ea-ab07-3aed99372c43"
+          },
+          {
+            "name": "Montant total",
+            "description": "Somme des montants des demandes (RG5)",
+            "displayFolder": "1 - Demandes",
+            "expression": "SUM(Demande[MontantTotal])",
+            "formatString": "#,0.000\" DT\"",
+            "lineageTag": "5456c433-ee27-4535-aa34-a4301bddded6"
+          },
+          {
+            "name": "Montant moyen par demande",
+            "displayFolder": "1 - Demandes",
+            "expression": "DIVIDE([Montant total], [Nb demandes])",
+            "formatString": "#,0.000\" DT\"",
+            "lineageTag": "d4e4bc2e-df46-4fdf-947c-85d394cedd16"
+          },
+          {
+            "name": "Nb demandes en attente",
+            "displayFolder": "2 - Validation",
+            "expression": "CALCULATE([Nb demandes], Demande[Statut] = \"En attente\")",
+            "formatString": "#,0",
+            "lineageTag": "38b6ba2a-c68c-4b65-a28a-c84cc5d650dd"
+          },
+          {
+            "name": "Montant en attente",
+            "displayFolder": "2 - Validation",
+            "expression": "CALCULATE([Montant total], Demande[Statut] = \"En attente\")",
+            "formatString": "#,0.000\" DT\"",
+            "lineageTag": "4bff87cc-e157-4d05-9644-5329d27aab11"
+          },
+          {
+            "name": "Nb demandes approuvées",
+            "description": "Approuvées, commandées ou reçues",
+            "displayFolder": "2 - Validation",
+            "expression": "CALCULATE([Nb demandes], Demande[Statut] IN {\"Approuvée\", \"Commandée\", \"Reçue\"})",
+            "formatString": "#,0",
+            "lineageTag": "15b9dd8d-957a-4834-9ce3-755acbc8ce9c"
+          },
+          {
+            "name": "Nb demandes refusées",
+            "displayFolder": "2 - Validation",
+            "expression": "CALCULATE([Nb demandes], Demande[Statut] = \"Refusée\")",
+            "formatString": "#,0",
+            "lineageTag": "d3a07604-cc21-4b09-aa15-1b7eaec9df36"
+          },
+          {
+            "name": "Taux d'approbation",
+            "description": "Approuvées / (approuvées + refusées)",
+            "displayFolder": "2 - Validation",
+            "expression": "DIVIDE([Nb demandes approuvées], [Nb demandes approuvées] + [Nb demandes refusées])",
+            "formatString": "0.0%",
+            "lineageTag": "309ee0ad-a1c1-4577-a4fa-dc655e75940d"
+          },
+          {
+            "name": "Délai moyen de décision (j)",
+            "description": "Soumission → décision du responsable",
+            "displayFolder": "2 - Validation",
+            "expression": "AVERAGE(Demande[DelaiDecisionJours])",
+            "formatString": "0.0\" j\"",
+            "lineageTag": "5f8f472a-2a38-479f-9181-7b30a4fe513b"
+          },
+          {
+            "name": "Délai de relance (j)",
+            "description": "Lu dans la table Configuration (RG6)",
+            "displayFolder": "2 - Validation",
+            "expression": "IFERROR(VALUE(LOOKUPVALUE(Configuration[Valeur], Configuration[Parametre], \"Délai de relance (jours)\")), 3)",
+            "formatString": "0\" j\"",
+            "lineageTag": "4a875f34-6c0c-43fb-aec2-0fbf625ce090"
+          },
+          {
+            "name": "Nb demandes en retard",
+            "description": "Demandes En attente depuis plus que le délai de relance",
+            "displayFolder": "2 - Validation",
+            "expression": [
+              "VAR delai = [Délai de relance (j)]",
+              "RETURN COUNTROWS(FILTER(Demande, Demande[StatutOrdre] = 2 && NOT ISBLANK(Demande[DateSoumission]) && DATEDIFF(Demande[DateSoumission], TODAY(), DAY) > delai))"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "6cb8c905-1024-4dc5-89c7-14c2f61dbd1f"
+          },
+          {
+            "name": "Jours d'attente",
+            "displayFolder": "2 - Validation",
+            "expression": [
+              "VAR s = MAX(Demande[DateSoumission])",
+              "RETURN IF(MAX(Demande[StatutOrdre]) = 2 && NOT ISBLANK(s), DATEDIFF(s, TODAY(), DAY))"
+            ],
+            "formatString": "0\" j\"",
+            "lineageTag": "5854c465-07d1-4d48-952c-4da521fa2955"
+          },
+          {
+            "name": "Part du montant total",
+            "displayFolder": "1 - Demandes",
+            "expression": "DIVIDE([Montant total], CALCULATE([Montant total], ALLSELECTED(Demande)))",
+            "formatString": "0.0%",
+            "lineageTag": "38b54de3-a24c-4abe-be42-7d964c161275"
+          },
+          {
+            "name": "Nb commandes",
+            "displayFolder": "3 - Commandes",
+            "expression": "COUNTROWS(Commande)",
+            "formatString": "#,0",
+            "lineageTag": "d88b6a3f-02f8-41f6-a061-8ec7f288b13f"
+          },
+          {
+            "name": "Montant commandé",
+            "description": "Montant des demandes ayant donné lieu à une commande",
+            "displayFolder": "3 - Commandes",
+            "expression": "SUMX(Commande, RELATED(Demande[MontantTotal]))",
+            "formatString": "#,0.000\" DT\"",
+            "lineageTag": "606beab6-d2f9-4968-9390-76a11b83d1cf"
+          },
+          {
+            "name": "Nb commandes en cours",
+            "displayFolder": "3 - Commandes",
+            "expression": "CALCULATE([Nb commandes], Commande[StatutCommande] = \"Commandée\")",
+            "formatString": "#,0",
+            "lineageTag": "a0bb65fa-e75b-463e-9e32-5bd5ab82b9c3"
+          },
+          {
+            "name": "Nb commandes reçues",
+            "displayFolder": "3 - Commandes",
+            "expression": "CALCULATE([Nb commandes], Commande[StatutCommande] = \"Reçue\")",
+            "formatString": "#,0",
+            "lineageTag": "c3d085e6-c3ef-4a73-a77b-00876b2ffba7"
+          },
+          {
+            "name": "Taux de réception",
+            "displayFolder": "3 - Commandes",
+            "expression": "DIVIDE([Nb commandes reçues], [Nb commandes])",
+            "formatString": "0.0%",
+            "lineageTag": "a37ef151-634b-42ab-9fa9-fd2b9cb47412"
+          },
+          {
+            "name": "Délai moyen de livraison (j)",
+            "description": "Date de commande → date de réception",
+            "displayFolder": "3 - Commandes",
+            "expression": "AVERAGE(Commande[DelaiLivraisonJours])",
+            "formatString": "0.0\" j\"",
+            "lineageTag": "79259b69-c6b7-4177-a1de-9b0bdc4d200d"
+          },
+          {
+            "name": "Quantité demandée",
+            "displayFolder": "4 - Articles",
+            "expression": "SUM(Ligne[Quantite])",
+            "formatString": "#,0",
+            "lineageTag": "bf0594c2-0553-4802-907d-c7756e5d52d0"
+          },
+          {
+            "name": "Montant des lignes",
+            "displayFolder": "4 - Articles",
+            "expression": "SUM(Ligne[MontantLigne])",
+            "formatString": "#,0.000\" DT\"",
+            "lineageTag": "b4a1f55b-7d3d-48bf-a179-d6a3896b4fbe"
+          },
+          {
+            "name": "Nb articles distincts demandés",
+            "displayFolder": "4 - Articles",
+            "expression": "DISTINCTCOUNT(Ligne[ArticleId])",
+            "formatString": "#,0",
+            "lineageTag": "d91ad766-d001-41ec-a41c-d7194fba3756"
+          },
+          {
+            "name": "Écart lignes / en-têtes",
+            "description": "Doit valoir 0 : somme des lignes = montant total des demandes",
+            "displayFolder": "5 - Contrôle",
+            "expression": "[Montant des lignes] - [Montant total]",
+            "formatString": "#,0.000\" DT\"",
+            "lineageTag": "ee640ace-87da-47be-bf06-af7d3ad16537"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Mesures",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "  Source = #table(type table [Colonne = text], {})",
+                "in",
+                "  Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

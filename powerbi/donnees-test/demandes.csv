@@ -1,0 +1,7 @@
+﻿Numero;Departement;Demandeur;Statut;DateDemande;DateSoumission;DateDecision;MotifDecision;MontantTotal
+DA-0001;Production;employe.production@atlas-mobilier.example;Brouillon;2026-12-12 00:00;;;;689.0
+DA-0002;Maintenance;employe.maintenance@atlas-mobilier.example;En attente;2026-12-09 00:00;2026-12-10 09:30;;;200.0
+DA-0003;Administration;employe.admin@atlas-mobilier.example;Approuvée;2026-12-07 00:00;2026-12-08 10:15;2026-12-10 14:00;;355.0
+DA-0004;Commercial;employe.commercial@atlas-mobilier.example;Refusée;2026-12-03 00:00;2026-12-03 11:00;2026-12-05 09:45;Budget du trimestre dépassé;196.0
+DA-0005;Production;employe.production@atlas-mobilier.example;Commandée;2026-11-24 00:00;2026-11-25 08:40;2026-11-27 15:20;;454.0
+DA-0006;Maintenance;employe.maintenance@atlas-mobilier.example;Reçue;2026-11-18 00:00;2026-11-19 09:05;2026-11-20 16:10;;46.0

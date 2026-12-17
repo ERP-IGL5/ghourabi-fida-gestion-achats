@@ -12,7 +12,7 @@ Application **Canvas** du projet *Gestion des demandes d'achat avec validation* 
 | `Src/` | Code source de l'application au format YAML (une application, 7 écrans), lisible dans Git |
 | `../docs/captures/Ecrans/` | Captures d'écran de l'application |
 
-L'application fait aussi partie de la solution Dataverse `Gestiondesachats` (version 1.0.2.0, dossier `../nav`).
+L'application fait aussi partie de la solution Dataverse `Gestiondesachats` (version 1.0.4.0, dossier `../nav`).
 
 ## 2. Caractéristiques techniques
 
@@ -20,7 +20,8 @@ L'application fait aussi partie de la solution Dataverse `Gestiondesachats` (ver
 |---|---|
 | Type | Application Canvas |
 | Format | Paysage 1366 × 768, mise à l'échelle automatique selon l'écran |
-| Source de données | Dataverse, connecteur natif (aucune connexion externe) |
+| Source de données | Dataverse, connecteur natif |
+| Flux Power Automate appelé | `Flux4Confirmation` (e-mail de confirmation à la soumission), via le connecteur « Flux logiques ». Le flux envoie l'e-mail avec la connexion Office 365 Outlook de l'utilisateur |
 | Tables utilisées par les formules | Demande d'achat, Ligne de demande, Article, Fournisseur, Commande d'achat, Utilisateur applicatif |
 | Table ajoutée à l'application mais non utilisée dans les formules | Configuration (lue par les flux, pas par l'application) |
 | Écrans | 7 |
@@ -32,7 +33,7 @@ L'application fait aussi partie de la solution Dataverse `Gestiondesachats` (ver
 |---|---|---|
 | `scrAccueil` | Tous | Tableau de bord : indicateurs (dossiers, à valider, approuvées, montant estimé), dernières demandes, répartition des dossiers par statut. Menu latéral selon le rôle |
 | `scrListe` | Tous | Portefeuille des demandes : recherche par numéro, filtre par statut, pagination par 4 dossiers, accès à la fiche |
-| `scrDemande` | Employé | Création et modification d'une demande en 3 étapes (informations, articles, vérification), ajout de lignes, enregistrement en brouillon ou soumission |
+| `scrDemande` | Employé | Création et modification d'une demande en 3 étapes (informations, articles, vérification), ajout de lignes, enregistrement en brouillon ou soumission. À la soumission, la demande passe à *En attente* (ce qui déclenche le flux 1), puis l'application appelle le flux 4 ; si l'e-mail échoue, un avertissement s'affiche et la demande reste soumise |
 | `scrDetailDemande` | Tous | Fiche d'une demande : informations, articles, frise de suivi (Brouillon, En attente, Approuvée, Commandée, Reçue), motif de refus, commande liée |
 | `scrValidation` | Responsable | Décision sur une demande : approuver, ou refuser avec un motif |
 | `scrCommandes` | Acheteur | Création d'une commande à partir d'une demande approuvée, choix du fournisseur |
@@ -90,14 +91,14 @@ Les règles côté serveur (motif obligatoire, demande vide interdite) sont auss
 
 ## 7. Importer et utiliser l'application
 
-1. Importer la solution `../nav/Gestiondesachats_1_0_3_0.zip` dans l'environnement (make.powerapps.com > Solutions > Importer). Elle contient l'application, les tables et les rôles de sécurité.
+1. Importer la solution `../nav/Gestiondesachats_1_0_4_0.zip` dans l'environnement (make.powerapps.com > Solutions > Importer). Elle contient l'application, les tables, les rôles de sécurité et les flux Power Automate. Renseigner les connexions demandées (Dataverse, Approbations, Office 365 Outlook).
 2. Ajouter dans la table **Utilisateur applicatif** une ligne avec l'adresse e-mail de l'utilisateur et son rôle.
 3. Saisir les données de test décrites dans `../docs/04-jeu-de-donnees-test.md`.
 4. Ouvrir l'application depuis make.powerapps.com > Applications, puis la lancer.
 
 Comptes de démonstration : voir le tableau de `../docs/05-securite-et-regles-metier.md`. Avec un seul compte, utiliser le profil **Administrateur** et le menu « Mode démonstration / Rôle ».
 
-## 9. Ressources externes citées
+## 8. Ressources externes citées
 
 - Documentation Microsoft : [Power Apps Canvas](https://learn.microsoft.com/fr-fr/power-apps/maker/canvas-apps/)
 - Documentation Microsoft : [Connecteur Dataverse pour Power Apps](https://learn.microsoft.com/fr-fr/power-apps/maker/canvas-apps/connections/connection-common-data-service)

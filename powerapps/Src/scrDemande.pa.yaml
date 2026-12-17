@@ -603,7 +603,87 @@ Screens:
             Fill: =RGBA(16, 125, 113, 1)
             Height: =43
             OnSelect: |-
-              =If(varRole <> "Employé" || (!IsBlank(varDemandeCourante) && (Text(varDemandeCourante.ga_statut) <> "Brouillon" || Lower(varDemandeCourante.ga_demandeur) <> Lower(User().Email))), Notify("Soumission non autorisée.", NotificationType.Error), If(IsEmpty(colLignesDemande), Notify("Ajoutez au moins un article.", NotificationType.Warning), IfError(Set(varDemandeSauvee, Patch('Demande d''achat', If(IsBlank(varDemandeCourante), Defaults('Demande d''achat'), varDemandeCourante), {ga_demandeur: User().Email, ga_departement: Switch(ddlDepartementDemande.Selected.Value, "Production", Département.Production, "Maintenance", Département.Maintenance, "Administration", Département.Administration, "Commercial", Département.Commercial), ga_datededemande: If(IsBlank(varDemandeCourante), Today(), varDemandeCourante.ga_datededemande), ga_statut: 'Statut de la demande'.'En attente', ga_datedesoumission: Now(), ga_montanttotal: Sum(colLignesDemande, Montant)})); If(!IsBlank(varDemandeCourante), RemoveIf('Ligne de demande', ga_Demande.ga_numero = varDemandeCourante.ga_numero)); ForAll(colLignesDemande As ligne, Patch('Ligne de demande', Defaults('Ligne de demande'), {ga_Demande: varDemandeSauvee, ga_Article: ligne.Article, ga_libelle: ligne.Designation & " - " & Text(GUID()), ga_quantite: ligne.Quantite, ga_prixunitaire: ligne.Prix})); Refresh('Demande d''achat'); ClearCollect(colDemandesEmploye, Filter('Demande d''achat', ga_demandeur = User().Email)); ClearCollect(colDemandesTous, 'Demande d''achat'); Set(varDemandeCourante, Blank()); Clear(colLignesDemande); Set(varNouveauMontant, 0); Reset(ddlDepartementDemande); Reset(ddlArticleDemande); Reset(txtQuantiteDemande); Reset(txtPrixDemande); Navigate(scrListe, ScreenTransition.Fade); Notify("Demande soumise au responsable.", NotificationType.Success), Notify("Échec de la soumission : " & FirstError.Message, NotificationType.Error))))
+              =If(
+                  // 1) Contrôle des droits
+                  varRole <> "Employé" || (!IsBlank(varDemandeCourante) && (Text(varDemandeCourante.ga_statut) <> "Brouillon" || Lower(varDemandeCourante.ga_demandeur) <> Lower(User().Email))),
+                  Notify("Soumission non autorisée.", NotificationType.Error),
+
+                  // 2) Contrôle : au moins un article
+                  If(
+                      IsEmpty(colLignesDemande),
+                      Notify("Ajoutez au moins un article.", NotificationType.Warning),
+
+                      IfError(
+                          // 3) Enregistrement de la demande
+                          Set(varDemandeSauvee,
+                              Patch('Demande d''achat',
+                                  If(IsBlank(varDemandeCourante), Defaults('Demande d''achat'), varDemandeCourante),
+                                  {
+                                      ga_demandeur: User().Email,
+                                      ga_departement: Switch(ddlDepartementDemande.Selected.Value,
+                                          "Production", Département.Production,
+                                          "Maintenance", Département.Maintenance,
+                                          "Administration", Département.Administration,
+                                          "Commercial", Département.Commercial),
+                                      ga_datededemande: If(IsBlank(varDemandeCourante), Today(), varDemandeCourante.ga_datededemande),
+                                      ga_statut: 'Statut de la demande'.Brouillon,      // CHANGÉ : était 'En attente'
+                                      ga_montanttotal: Sum(colLignesDemande, Montant)   // CHANGÉ : ga_datedesoumission retiré d'ici
+                                  }
+                              )
+                          );
+
+                          // 4) Suppression des anciennes lignes (cas d'un brouillon modifié)
+                          If(!IsBlank(varDemandeCourante),
+                              RemoveIf('Ligne de demande', ga_Demande.ga_numero = varDemandeCourante.ga_numero));
+
+                          // 5) Création des nouvelles lignes
+                          ForAll(colLignesDemande As ligne,
+                              Patch('Ligne de demande', Defaults('Ligne de demande'),
+                                  {
+                                      ga_Demande: varDemandeSauvee,
+                                      ga_Article: ligne.Article,
+                                      ga_libelle: ligne.Designation & " - " & Text(GUID()),
+                                      ga_quantite: ligne.Quantite,
+                                      ga_prixunitaire: ligne.Prix
+                                  }
+                              )
+                          );
+
+                          // NOUVEAU : passage en « En attente » en dernier => déclenche le Flux 1
+                          Patch('Demande d''achat', varDemandeSauvee,
+                              {
+                                  ga_statut: 'Statut de la demande'.'En attente',
+                                  ga_datedesoumission: Now()
+                              }
+                          );
+
+                          // 6) Rafraîchissement des données
+                          Refresh('Demande d''achat');
+                          ClearCollect(colDemandesEmploye, Filter('Demande d''achat', ga_demandeur = User().Email));
+                          ClearCollect(colDemandesTous, 'Demande d''achat');
+
+                          // 7) E-mail de confirmation (Flux 4)
+                          IfError(
+                              Flux4Confirmation.Run(Coalesce(varDemandeSauvee.ga_numero, ""), User().Email, Text(Sum(colLignesDemande, Montant), "0.00")),
+                              Notify("Demande soumise, mais l'e-mail de confirmation n'a pas pu être envoyé.", NotificationType.Warning)
+                          );
+
+                          // 8) Remise à zéro du formulaire et retour à la liste
+                          Set(varDemandeCourante, Blank());
+                          Clear(colLignesDemande);
+                          Set(varNouveauMontant, 0);
+                          Reset(ddlDepartementDemande);
+                          Reset(ddlArticleDemande);
+                          Reset(txtQuantiteDemande);
+                          Reset(txtPrixDemande);
+                          Navigate(scrListe, ScreenTransition.Fade);
+                          Notify("Demande soumise au responsable.", NotificationType.Success),
+
+                          // En cas d'erreur dans les étapes 3 à 8
+                          Notify("Échec de la soumission : " & FirstError.Message, NotificationType.Error)
+                      )
+                  )
+              )
             RadiusBottomLeft: =9
             RadiusBottomRight: =9
             RadiusTopLeft: =9

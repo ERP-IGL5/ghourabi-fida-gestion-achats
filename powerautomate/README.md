@@ -20,7 +20,7 @@ powerautomate/
 └── README.md       Ce fichier
 ```
 
-Les flux font partie de la solution Dataverse, exportée dans [`nav/Gestiondesachats_1_0_3_0.zip`](../nav/) (version 1.0.3.0, qui ajoute les flux à la version 1.0.2.0 de l'application).
+Les flux font partie de la solution Dataverse, exportée dans [`nav/Gestiondesachats_1_0_4_0.zip`](../nav/) (version 1.0.4.0). Les flux ont été ajoutés dans la version 1.0.3.0 ; la version 1.0.4.0 relie en plus l'application au flux 4.
 
 ---
 
@@ -139,12 +139,12 @@ Ainsi, une erreur n'est jamais silencieuse : le développeur est averti et l'ex�
 Les flux sont **dans la solution**, il n'y a rien à créer à la main.
 
 1. Ouvrir <https://make.powerapps.com> et choisir l'environnement cible.
-2. *Solutions > Importer la solution*, puis sélectionner `nav/Gestiondesachats_1_0_3_0.zip`.
+2. *Solutions > Importer la solution*, puis sélectionner `nav/Gestiondesachats_1_0_4_0.zip`.
 3. Pendant l'import, **renseigner les connexions** demandées : *Microsoft Dataverse*, *Approbations* et *Office 365 Outlook*.
 4. Publier toutes les personnalisations.
 5. Dans la table **Configuration**, vérifier les lignes « E-mail du responsable » et « Délai de relance (jours) ».
-6. Ouvrir la solution, puis **activer** les flux 1, 2 et 3 (ils sont créés désactivés après un import).
-7. Pour le flux 4, rouvrir l'application Power Apps et vérifier que le flux est bien ajouté à l'application.
+6. Ouvrir la solution et vérifier que les flux 1 à 4 sont à l'état **Activé** ; sinon, les activer.
+7. Le flux 4 est déjà relié à l'application de la solution (connecteur « Flux logiques »), il n'y a rien à ajouter.
 
 Les définitions du dossier `Workflows/` servent de **référence lisible dans Git** ; l'import se fait par la solution.
 

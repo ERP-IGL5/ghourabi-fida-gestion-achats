@@ -418,7 +418,27 @@ Screens:
             Fill: =RGBA(16, 125, 113, 1)
             Height: =46
             OnSelect: |-
-              =If(varRole <> "Responsable" || IsBlank(varDemandeValidation), Notify("Sélectionnez une demande avec le rôle Responsable.", NotificationType.Warning), IfError(With({courante: LookUp('Demande d''achat', ga_numero = varDemandeValidation.ga_numero)}, If(Text(courante.ga_statut) <> "En attente", Notify("Ce dossier a déjà été traité.", NotificationType.Warning), Patch('Demande d''achat', courante, {ga_statut: 'Statut de la demande'.Approuvée, ga_datededecision: Now(), ga_motifdedecision: ""}); Refresh('Demande d''achat'); ClearCollect(colDemandesTous, 'Demande d''achat'); Set(varDemandeValidation, Blank()); Navigate(scrDetailDemande, ScreenTransition.Fade); Notify("Demande approuvée.", NotificationType.Success))), Notify("Erreur : " & FirstError.Message, NotificationType.Error)))
+              =If(
+                  varRole <> "Responsable" || IsBlank(varDemandeValidation),
+                  Notify("Sélectionnez une demande avec le rôle Responsable.", NotificationType.Warning),
+                  IfError(
+                      With(
+                          {courante: LookUp('Demande d''achat', ga_numero = varDemandeValidation.ga_numero)},
+                          If(
+                              Text(courante.ga_statut) <> "En attente",
+                              Notify("Ce dossier a déjà été traité.", NotificationType.Warning),
+                              Patch('Demande d''achat', courante, {ga_statut: 'Statut de la demande'.Approuvée, ga_datededecision: Now(), ga_motifdedecision: ""});
+                              Refresh('Demande d''achat');
+                              ClearCollect(colDemandesTous, 'Demande d''achat');
+                              Set(varDemandeCourante, LookUp('Demande d''achat', ga_numero = courante.ga_numero));   // AJOUTÉ
+                              Set(varDemandeValidation, Blank());
+                              Navigate(scrDetailDemande, ScreenTransition.Fade);
+                              Notify("Demande approuvée.", NotificationType.Success)
+                          )
+                      ),
+                      Notify("Erreur : " & FirstError.Message, NotificationType.Error)
+                  )
+              )
             RadiusBottomLeft: =9
             RadiusBottomRight: =9
             RadiusTopLeft: =9
@@ -435,7 +455,28 @@ Screens:
             Fill: =RGBA(185, 28, 28, 1)
             Height: =46
             OnSelect: |-
-              =If(varRole <> "Responsable" || IsBlank(varDemandeValidation) || IsBlank(Trim(txtMotifRefus_2.Text)), Notify("Sélectionnez une demande et indiquez le motif du refus.", NotificationType.Warning), IfError(With({courante: LookUp('Demande d''achat', ga_numero = varDemandeValidation.ga_numero)}, If(Text(courante.ga_statut) <> "En attente", Notify("Ce dossier a déjà été traité.", NotificationType.Warning), Patch('Demande d''achat', courante, {ga_statut: 'Statut de la demande'.Refusée, ga_datededecision: Now(), ga_motifdedecision: Trim(txtMotifRefus_2.Text)}); Refresh('Demande d''achat'); ClearCollect(colDemandesTous, 'Demande d''achat'); Set(varDemandeValidation, Blank()); Reset(txtMotifRefus_2); Notify("Refus enregistré.", NotificationType.Success))), Notify("Erreur : " & FirstError.Message, NotificationType.Error)))
+              =If(
+                  varRole <> "Responsable" || IsBlank(varDemandeValidation) || IsBlank(Trim(txtMotifRefus_2.Text)),
+                  Notify("Sélectionnez une demande et indiquez le motif du refus.", NotificationType.Warning),
+                  IfError(
+                      With(
+                          {courante: LookUp('Demande d''achat', ga_numero = varDemandeValidation.ga_numero)},
+                          If(
+                              Text(courante.ga_statut) <> "En attente",
+                              Notify("Ce dossier a déjà été traité.", NotificationType.Warning),
+                              Patch('Demande d''achat', courante, {ga_statut: 'Statut de la demande'.Refusée, ga_datededecision: Now(), ga_motifdedecision: Trim(txtMotifRefus_2.Text)});
+                              Refresh('Demande d''achat');
+                              ClearCollect(colDemandesTous, 'Demande d''achat');
+                              Set(varDemandeCourante, LookUp('Demande d''achat', ga_numero = courante.ga_numero));   // AJOUTÉ
+                              Set(varDemandeValidation, Blank());
+                              Reset(txtMotifRefus_2);
+                              Navigate(scrDetailDemande, ScreenTransition.Fade);                                     // AJOUTÉ
+                              Notify("Refus enregistré.", NotificationType.Success)
+                          )
+                      ),
+                      Notify("Erreur : " & FirstError.Message, NotificationType.Error)
+                  )
+              )
             RadiusBottomLeft: =9
             RadiusBottomRight: =9
             RadiusTopLeft: =9

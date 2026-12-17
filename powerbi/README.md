@@ -239,7 +239,7 @@ Le document de jeu de test ne fournit pas les dates de demande, de soumission et
 | « Certaines tables ont des données incomplètes » à l'ouverture | Normal avant la première actualisation : cliquer sur **Actualiser** |
 | Erreur 401 ou 403 en mode Dataverse | Le compte n'a pas de rôle de sécurité avec lecture sur les tables `ga_*` : attribuer un rôle (par exemple Administrateur système) |
 | Erreur de connexion en mode Dataverse | Vérifier `DataverseUrl` (adresse de l'environnement, sans espace) et se reconnecter : *Fichier > Options > Paramètres de la source de données > Effacer les autorisations* |
-| Colonne introuvable en mode Dataverse | Vérifier que la solution importée est bien la version 1.0.2.0 (noms logiques `ga_...`) |
+| Colonne introuvable en mode Dataverse | Vérifier que la solution importée est bien la version 1.0.4.0 (noms logiques `ga_...`) |
 | Les valeurs ne changent pas après une saisie dans l'application | Cliquer sur **Actualiser** : le rapport est en mode Import |
 | Statut ou département vide | Une valeur de liste de choix absente de la solution : vérifier les libellés dans Dataverse |
 | Fichier `.pbip` non reconnu | *Fichier > Options > Fonctionnalités en préversion > Projets Power BI (.pbip)*, puis redémarrer |

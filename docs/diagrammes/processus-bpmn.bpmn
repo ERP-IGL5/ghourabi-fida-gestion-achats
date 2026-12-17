@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Achats" name="Processus d'achat - Atlas Mobilier SARL" targetNamespace="https://github.com/ERP-IGL5/ghourabi-fida-gestion-achats/bpmn">
+  <bpmn:collaboration id="Collab_Achats">
+    <bpmn:participant id="P_Achat" name="Atlas Mobilier SARL : processus d'achat" processRef="Process_Achat" />
+    <bpmn:participant id="P_Relance" name="Flux 3 : relance" processRef="Process_Relance" />
+    <bpmn:messageFlow id="m1" name="Relance (Flux 3)" sourceRef="t13" targetRef="t5" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Achat" name="Processus d&#x27;achat" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="L_emp" name="Employé">
+        <bpmn:flowNodeRef>start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>xor1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_sys" name="Système (Power Automate)">
+        <bpmn:flowNodeRef>and1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t7</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t8</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t9</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_resp" name="Responsable">
+        <bpmn:flowNodeRef>t5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>xor2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_ach" name="Acheteur">
+        <bpmn:flowNodeRef>t10</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t11</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end3</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="start" name="Besoin d&#x27;achat">
+      <bpmn:outgoing>f1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="t1" name="Créer la demande et ses lignes (statut Brouillon)">
+      <bpmn:documentation>Power Apps, écran scrDemande. Numéro DA-xxxx généré par Dataverse (RG7).</bpmn:documentation>
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:incoming>f4</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="xor1" name="Au moins 1 ligne ?" default="f3">
+      <bpmn:incoming>f2</bpmn:incoming>
+      <bpmn:outgoing>f3</bpmn:outgoing>
+      <bpmn:outgoing>f4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="t2" name="Soumettre la demande">
+      <bpmn:documentation>Bouton « Soumettre au responsable ». Règle métier Dataverse : demande vide interdite (RG1).</bpmn:documentation>
+      <bpmn:incoming>f3</bpmn:incoming>
+      <bpmn:outgoing>f5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:parallelGateway id="and1" name="">
+      <bpmn:incoming>f5</bpmn:incoming>
+      <bpmn:outgoing>f6</bpmn:outgoing>
+      <bpmn:outgoing>f7</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:serviceTask id="t3" name="Passer en « En attente » et lancer l&#x27;approbation (Flux 1)">
+      <bpmn:documentation>Flux 1 : déclenché par Dataverse quand le statut devient En attente.</bpmn:documentation>
+      <bpmn:incoming>f6</bpmn:incoming>
+      <bpmn:outgoing>f9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="t4" name="Confirmer la soumission au demandeur (Flux 4)">
+      <bpmn:documentation>Flux 4 : appelé depuis Power Apps, e-mail de confirmation.</bpmn:documentation>
+      <bpmn:incoming>f7</bpmn:incoming>
+      <bpmn:outgoing>f8</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="end1" name="Confirmation envoyée">
+      <bpmn:incoming>f8</bpmn:incoming>
+      <bpmn:messageEventDefinition id="end1_def" />
+    </bpmn:endEvent>
+    <bpmn:userTask id="t5" name="Répondre à l&#x27;approbation (application Approbations)">
+      <bpmn:documentation>Le responsable approuve, ou refuse en écrivant le motif dans le commentaire (RG3).</bpmn:documentation>
+      <bpmn:incoming>f9</bpmn:incoming>
+      <bpmn:outgoing>f10</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="xor2" name="Décision ?" default="f11">
+      <bpmn:incoming>f10</bpmn:incoming>
+      <bpmn:outgoing>f11</bpmn:outgoing>
+      <bpmn:outgoing>f12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="t6" name="Statut → « Approuvée » + date de décision (Flux 1)">
+      <bpmn:incoming>f11</bpmn:incoming>
+      <bpmn:outgoing>f13</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="t7" name="Statut → « Refusée » + motif de décision (Flux 1)">
+      <bpmn:documentation>Règle métier Dataverse : motif obligatoire en cas de refus (RG3).</bpmn:documentation>
+      <bpmn:incoming>f12</bpmn:incoming>
+      <bpmn:outgoing>f14</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="t8" name="E-mail : demande approuvée (Flux 2)">
+      <bpmn:incoming>f13</bpmn:incoming>
+      <bpmn:outgoing>f16</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="t9" name="E-mail : demande refusée avec le motif (Flux 2)">
+      <bpmn:incoming>f14</bpmn:incoming>
+      <bpmn:outgoing>f15</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="end2" name="Demande refusée (dossier clos)">
+      <bpmn:incoming>f15</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="t10" name="Créer la commande d&#x27;achat (fournisseur) statut → Commandée">
+      <bpmn:documentation>Power Apps, écran scrCommandes. Numéro CA-xxxx. Uniquement depuis une demande Approuvée (RG4).</bpmn:documentation>
+      <bpmn:incoming>f16</bpmn:incoming>
+      <bpmn:outgoing>f17</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="t11" name="Enregistrer la réception statut → Reçue">
+      <bpmn:documentation>Power Apps, écran scrReception.</bpmn:documentation>
+      <bpmn:incoming>f17</bpmn:incoming>
+      <bpmn:outgoing>f18</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="end3" name="Marchandise reçue (cycle clos)">
+      <bpmn:incoming>f18</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f1" sourceRef="start" targetRef="t1" />
+    <bpmn:sequenceFlow id="f2" sourceRef="t1" targetRef="xor1" />
+    <bpmn:sequenceFlow id="f3" name="Oui" sourceRef="xor1" targetRef="t2" />
+    <bpmn:sequenceFlow id="f4" name="Non : ajouter des lignes" sourceRef="xor1" targetRef="t1">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">Non : ajouter des lignes</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f5" sourceRef="t2" targetRef="and1" />
+    <bpmn:sequenceFlow id="f6" sourceRef="and1" targetRef="t3" />
+    <bpmn:sequenceFlow id="f7" sourceRef="and1" targetRef="t4" />
+    <bpmn:sequenceFlow id="f8" sourceRef="t4" targetRef="end1" />
+    <bpmn:sequenceFlow id="f9" sourceRef="t3" targetRef="t5" />
+    <bpmn:sequenceFlow id="f10" sourceRef="t5" targetRef="xor2" />
+    <bpmn:sequenceFlow id="f11" name="Approuver" sourceRef="xor2" targetRef="t6" />
+    <bpmn:sequenceFlow id="f12" name="Refuser" sourceRef="xor2" targetRef="t7">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">Refuser</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f13" sourceRef="t6" targetRef="t8" />
+    <bpmn:sequenceFlow id="f14" sourceRef="t7" targetRef="t9" />
+    <bpmn:sequenceFlow id="f15" sourceRef="t9" targetRef="end2" />
+    <bpmn:sequenceFlow id="f16" sourceRef="t8" targetRef="t10" />
+    <bpmn:sequenceFlow id="f17" sourceRef="t10" targetRef="t11" />
+    <bpmn:sequenceFlow id="f18" sourceRef="t11" targetRef="end3" />
+    <bpmn:textAnnotation id="a1"><bpmn:text>RG1 : au moins une ligne pour soumettre. RG2 : modifier ou supprimer uniquement en Brouillon, par son auteur.</bpmn:text></bpmn:textAnnotation>
+    <bpmn:textAnnotation id="a2"><bpmn:text>Dataverse est la source de vérité. RG5 : montant = somme des lignes. RG7 : numéros DA-xxxx / CA-xxxx automatiques.</bpmn:text></bpmn:textAnnotation>
+    <bpmn:textAnnotation id="a3"><bpmn:text>RG3 : le motif de refus est saisi dans le commentaire de l&#x27;approbation (obligatoire).</bpmn:text></bpmn:textAnnotation>
+    <bpmn:textAnnotation id="a4"><bpmn:text>RG4 : une commande n&#x27;est créée que depuis une demande Approuvée.</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="as1" sourceRef="t2" targetRef="a1" />
+    <bpmn:association id="as2" sourceRef="and1" targetRef="a2" />
+    <bpmn:association id="as3" sourceRef="t5" targetRef="a3" />
+    <bpmn:association id="as4" sourceRef="t10" targetRef="a4" />
+  </bpmn:process>
+  <bpmn:process id="Process_Relance" name="Relance quotidienne" isExecutable="false">
+    <bpmn:startEvent id="timer" name="Chaque jour à 08:00">
+      <bpmn:outgoing>g1</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="timer_def"><bpmn:timeCycle xsi:type="bpmn:tFormalExpression">R/P1D</bpmn:timeCycle></bpmn:timerEventDefinition>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="t12" name="Lire le délai (Configuration) et les demandes En attente au-delà du délai">
+      <bpmn:documentation>Flux 3 : délai de relance lu dans la table Configuration (3 jours par défaut).</bpmn:documentation>
+      <bpmn:incoming>g1</bpmn:incoming>
+      <bpmn:outgoing>g2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="xor3" name="En retard ?" default="g4">
+      <bpmn:incoming>g2</bpmn:incoming>
+      <bpmn:outgoing>g3</bpmn:outgoing>
+      <bpmn:outgoing>g4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="t13" name="Envoyer un récapitulatif au responsable (Flux 3)">
+      <bpmn:incoming>g3</bpmn:incoming>
+      <bpmn:outgoing>g5</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="end4" name="Relance envoyée">
+      <bpmn:incoming>g5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="end5" name="Aucune relance">
+      <bpmn:incoming>g4</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="g1" sourceRef="timer" targetRef="t12" />
+    <bpmn:sequenceFlow id="g2" sourceRef="t12" targetRef="xor3" />
+    <bpmn:sequenceFlow id="g3" name="Oui" sourceRef="xor3" targetRef="t13">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">Oui</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="g4" name="Non" sourceRef="xor3" targetRef="end5" />
+    <bpmn:sequenceFlow id="g5" sourceRef="t13" targetRef="end4" />
+    <bpmn:textAnnotation id="a5"><bpmn:text>RG6 : le délai est lu dans la table Configuration (3 jours par défaut) et se modifie sans toucher au flux.</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="as5" sourceRef="timer" targetRef="a5" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Achats">
+    <bpmndi:BPMNPlane id="Plane_Achats" bpmnElement="Collab_Achats">
+      <bpmndi:BPMNShape id="P_Achat_di" bpmnElement="P_Achat" isHorizontal="true">
+        <dc:Bounds x="30" y="50" width="1660" height="670" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_emp_di" bpmnElement="L_emp" isHorizontal="true">
+        <dc:Bounds x="66" y="50" width="1624" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_sys_di" bpmnElement="L_sys" isHorizontal="true">
+        <dc:Bounds x="66" y="200" width="1624" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_resp_di" bpmnElement="L_resp" isHorizontal="true">
+        <dc:Bounds x="66" y="440" width="1624" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_ach_di" bpmnElement="L_ach" isHorizontal="true">
+        <dc:Bounds x="66" y="580" width="1624" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_Relance_di" bpmnElement="P_Relance" isHorizontal="true">
+        <dc:Bounds x="30" y="760" width="1060" height="180" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="start_di" bpmnElement="start">
+        <dc:Bounds x="117" y="107" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="90" y="147" width="90" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t1_di" bpmnElement="t1">
+        <dc:Bounds x="182" y="90" width="136" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="xor1_di" bpmnElement="xor1" isMarkerVisible="true">
+        <dc:Bounds x="328" y="103" width="44" height="44" />
+        <bpmndi:BPMNLabel><dc:Bounds x="305" y="151" width="90" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t2_di" bpmnElement="t2">
+        <dc:Bounds x="410" y="94" width="120" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="and1_di" bpmnElement="and1">
+        <dc:Bounds x="563" y="233" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t3_di" bpmnElement="t3">
+        <dc:Bounds x="655" y="220" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t4_di" bpmnElement="t4">
+        <dc:Bounds x="625" y="340" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end1_di" bpmnElement="end1">
+        <dc:Bounds x="817" y="357" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="790" y="397" width="90" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t5_di" bpmnElement="t5">
+        <dc:Bounds x="825" y="475" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="xor2_di" bpmnElement="xor2" isMarkerVisible="true">
+        <dc:Bounds x="1018" y="488" width="44" height="44" />
+        <bpmndi:BPMNLabel><dc:Bounds x="995" y="536" width="90" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t6_di" bpmnElement="t6">
+        <dc:Bounds x="1095" y="340" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t7_di" bpmnElement="t7">
+        <dc:Bounds x="1095" y="220" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t8_di" bpmnElement="t8">
+        <dc:Bounds x="1270" y="340" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t9_di" bpmnElement="t9">
+        <dc:Bounds x="1270" y="220" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end2_di" bpmnElement="end2">
+        <dc:Bounds x="1462" y="237" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1435" y="277" width="90" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t10_di" bpmnElement="t10">
+        <dc:Bounds x="1270" y="615" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t11_di" bpmnElement="t11">
+        <dc:Bounds x="1445" y="615" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end3_di" bpmnElement="end3">
+        <dc:Bounds x="1614" y="632" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1587" y="672" width="90" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="timer_di" bpmnElement="timer">
+        <dc:Bounds x="482" y="832" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="455" y="872" width="90" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t12_di" bpmnElement="t12">
+        <dc:Bounds x="555" y="811" width="150" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="xor3_di" bpmnElement="xor3" isMarkerVisible="true">
+        <dc:Bounds x="748" y="828" width="44" height="44" />
+        <bpmndi:BPMNLabel><dc:Bounds x="725" y="796" width="90" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t13_di" bpmnElement="t13">
+        <dc:Bounds x="825" y="815" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end4_di" bpmnElement="end4">
+        <dc:Bounds x="1012" y="832" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="985" y="872" width="90" height="28" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end5_di" bpmnElement="end5">
+        <dc:Bounds x="752" y="887" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="794" y="898" width="90" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a1_di" bpmnElement="a1">
+        <dc:Bounds x="640" y="80" width="300" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a2_di" bpmnElement="a2">
+        <dc:Bounds x="120" y="222" width="350" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a3_di" bpmnElement="a3">
+        <dc:Bounds x="470" y="472" width="330" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a4_di" bpmnElement="a4">
+        <dc:Bounds x="1000" y="622" width="230" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a5_di" bpmnElement="a5">
+        <dc:Bounds x="80" y="805" width="360" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1">
+        <di:waypoint x="153" y="125" />
+        <di:waypoint x="182" y="125" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2">
+        <di:waypoint x="318" y="125" />
+        <di:waypoint x="328" y="125" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f3_di" bpmnElement="f3">
+        <di:waypoint x="372" y="125" />
+        <di:waypoint x="410" y="125" />
+        <bpmndi:BPMNLabel><dc:Bounds x="386" y="117" width="24" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f4_di" bpmnElement="f4">
+        <di:waypoint x="350" y="103" />
+        <di:waypoint x="350" y="72" />
+        <di:waypoint x="250" y="72" />
+        <di:waypoint x="250" y="90" />
+        <bpmndi:BPMNLabel><dc:Bounds x="262" y="66" width="148.8" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f5_di" bpmnElement="f5">
+        <di:waypoint x="530" y="125" />
+        <di:waypoint x="585" y="125" />
+        <di:waypoint x="585" y="233" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f6_di" bpmnElement="f6">
+        <di:waypoint x="607" y="255" />
+        <di:waypoint x="655" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f7_di" bpmnElement="f7">
+        <di:waypoint x="585" y="277" />
+        <di:waypoint x="585" y="375" />
+        <di:waypoint x="625" y="375" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f8_di" bpmnElement="f8">
+        <di:waypoint x="775" y="375" />
+        <di:waypoint x="817" y="375" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f9_di" bpmnElement="f9">
+        <di:waypoint x="805" y="255" />
+        <di:waypoint x="900" y="255" />
+        <di:waypoint x="900" y="475" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10">
+        <di:waypoint x="975" y="510" />
+        <di:waypoint x="1018" y="510" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11">
+        <di:waypoint x="1062" y="510" />
+        <di:waypoint x="1170" y="510" />
+        <di:waypoint x="1170" y="410" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1076" y="502" width="55.8" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f12_di" bpmnElement="f12">
+        <di:waypoint x="1040" y="488" />
+        <di:waypoint x="1040" y="255" />
+        <di:waypoint x="1095" y="255" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1048" y="300" width="43.4" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f13_di" bpmnElement="f13">
+        <di:waypoint x="1245" y="375" />
+        <di:waypoint x="1270" y="375" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f14_di" bpmnElement="f14">
+        <di:waypoint x="1245" y="255" />
+        <di:waypoint x="1270" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f15_di" bpmnElement="f15">
+        <di:waypoint x="1420" y="255" />
+        <di:waypoint x="1462" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f16_di" bpmnElement="f16">
+        <di:waypoint x="1345" y="410" />
+        <di:waypoint x="1345" y="615" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f17_di" bpmnElement="f17">
+        <di:waypoint x="1420" y="650" />
+        <di:waypoint x="1445" y="650" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f18_di" bpmnElement="f18">
+        <di:waypoint x="1575" y="650" />
+        <di:waypoint x="1614" y="650" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="g1_di" bpmnElement="g1">
+        <di:waypoint x="518" y="850" />
+        <di:waypoint x="555" y="850" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="g2_di" bpmnElement="g2">
+        <di:waypoint x="705" y="850" />
+        <di:waypoint x="748" y="850" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="g3_di" bpmnElement="g3">
+        <di:waypoint x="792" y="850" />
+        <di:waypoint x="825" y="850" />
+        <bpmndi:BPMNLabel><dc:Bounds x="798" y="838" width="24" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="g4_di" bpmnElement="g4">
+        <di:waypoint x="770" y="872" />
+        <di:waypoint x="770" y="887" />
+        <bpmndi:BPMNLabel><dc:Bounds x="778" y="884" width="24" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="g5_di" bpmnElement="g5">
+        <di:waypoint x="975" y="850" />
+        <di:waypoint x="1012" y="850" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m1_di" bpmnElement="m1">
+        <di:waypoint x="900" y="815" />
+        <di:waypoint x="900" y="545" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as1_di" bpmnElement="as1">
+        <di:waypoint x="640" y="108" />
+        <di:waypoint x="530" y="108" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as2_di" bpmnElement="as2">
+        <di:waypoint x="470" y="255" />
+        <di:waypoint x="563" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as3_di" bpmnElement="as3">
+        <di:waypoint x="800" y="510" />
+        <di:waypoint x="825" y="510" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as4_di" bpmnElement="as4">
+        <di:waypoint x="1230" y="650" />
+        <di:waypoint x="1270" y="650" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as5_di" bpmnElement="as5">
+        <di:waypoint x="440" y="850" />
+        <di:waypoint x="482" y="850" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
